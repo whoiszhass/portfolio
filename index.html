@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhasmin Khok portfolio</title>
+<meta name="claude:search" content="A personal design and digital marketing portfolio website with a wiggling rubber duck mascot. Visitors browse two case studies, a student marketing agency brand and a stylist's Instagram rebrand, read an about page and find contact links. Clean black and white layout with big heavy type, full-width photos and a bright yellow duck section. A personal site, CV portfolio or case study showcase.">
+<link rel="icon" href="img/duck.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Inter:wght@200;300;400;600&family=Poppins:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#000;--soft:#555;--yellow:#fee763;--gold:#ffc109;--navy:#021647;--azure:#0cb8cf;--ivory:#f7f2e8;--line:#000;--h:'Inter Tight','Arial Black',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;--w:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:300 17px/1.55 var(--b);overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--h);font-weight:900;letter-spacing:-.02em;line-height:1.02}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.duck{animation:wiggle 1.6s ease-in-out infinite;transform-origin:50% 85%;pointer-events:auto;user-select:none}
+.duck:hover{animation-duration:.5s}
+@keyframes wiggle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+.view{display:none}.view.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;max-width:none}
+.nav a{text-decoration:none;font-size:clamp(14px,1.6vw,20px)}
+.nav .logo{font-weight:400;letter-spacing:.02em}
+.nav ul{display:flex;gap:clamp(16px,3vw,40px);list-style:none;margin:0;padding:0}
+.nav ul a{position:relative;padding:12px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:#000;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav ul a:hover::after,.nav ul a[aria-current=page]::after{transform:scaleX(1)}
+.foot{background:#000;color:#fff;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px;max-width:none}
+</style>
+<header class="nav"><div class="wrap">
+<a class="logo" href="#home"><img class="duck" src="img/duck.png" alt="">PORTFOLIO</a>
+<ul><li><a href="#projects" data-r="home">projects</a></li><li><a href="#about" data-r="about">about</a></li><li><a href="#contact" data-r="contact">contact</a></li></ul>
+</div></header>
+
+<main>
+<style>
+.canva{--u:calc(100cqw/1366);--hv:'Inter Tight','Arial Black',sans-serif;--bd:'Inter',system-ui,sans-serif;--pop:'Poppins',sans-serif}
+.cs{container-type:inline-size;scroll-snap-align:start}
+.cs .st{position:relative;height:calc(var(--sh)*100cqw/1366);overflow:hidden}
+.cs .e,.cs .ov{position:absolute;left:calc(var(--x)*100cqw/1366);top:calc(var(--y)*100cqw/1366);width:calc(var(--w)*100cqw/1366);margin:0}
+.cs div.e,.cs span.e,.cs .ov{height:calc(var(--h)*100cqw/1366)}
+.cs .t{font-size:calc(var(--fs)*100cqw/1366);text-decoration:none;display:block}
+.cs .t sup{font-size:.55em;vertical-align:.7em;line-height:0}
+.cs .sh{display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.cs .sh .in{display:block}
+.cs .ph,.cs .dk{overflow:hidden}.cs .dk{overflow:visible}
+.cs .ph img,.cs .dk img{position:absolute;max-width:none}
+.cs .ph img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.cs .ph:hover img{transform:scale(1.05)}
+.cs .pill{background:#000;border-radius:calc(22*var(--u));padding:calc(10*var(--u)) calc(28*var(--u));margin:calc(-10*var(--u)) 0 0 calc(-28*var(--u));width:auto!important}
+.cs .ar svg{width:100%;height:100%;display:block}
+.cs .nl{transition:opacity .2s}.cs .nl:hover{opacity:.55}
+.cs .ov{z-index:5;border-radius:calc(24*var(--u))}
+.cs .ov:focus-visible{outline:3px solid #ffc109;outline-offset:4px}
+.cs .e{transition:translate .45s cubic-bezier(.2,.7,.2,1),filter .3s,opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.cs .rv{transition-delay:calc(var(--i,0)*70ms)}
+.cs .rv.in{transition-delay:0s}
+.cs .bar,.cs .bar~.t{opacity:1}
+#s-PBT9zZYCfjgL44YP .st:has(.ov-gm:hover) .g-gm,#s-PBT9zZYCfjgL44YP .st:has(.ov-gd:hover) .g-gd,#s-PBx8jN79QdZVTXwv .st:has(.ov-gf:hover) .g-gf,#s-PBWWzMzzmsnMWBBp .st:has(.ov-gf:hover) .g-gf{translate:0 calc(-10*var(--u))}
+#s-PBBPF9zf7Z3869yh .st:has(.ov-b1:hover) .g-b1,#s-PBBPF9zf7Z3869yh .st:has(.ov-b2:hover) .g-b2,#s-PBBPF9zf7Z3869yh .st:has(.ov-b3:hover) .g-b3,#s-PB98FV8ydxhXcQKh .st:has(.ov-c1:hover) .g-c1,#s-PB98FV8ydxhXcQKh .st:has(.ov-c2:hover) .g-c2{filter:invert(1)}
+
+@media (min-width:700px){html{scroll-snap-type:y proximity}.flow,.foot{display:none!important}}
+@media (max-width:699px){.canva{display:none}}
+#s-PBT9zZYCfjgL44YP .st:has(.ov-gm:hover) .g-gm.pl,#s-PBT9zZYCfjgL44YP .st:has(.ov-gd:hover) .g-gd.pl{filter:invert(1)}
+
+.cs .in-st{position:absolute;left:0;right:0;top:0;height:calc(var(--sh)*100cqw/1366)}
+.cs.fit .st{height:max(calc(var(--sh)*100cqw/1366),calc(100svh - 64px))}
+.cs.fit .in-st{top:50%;transform:translateY(-50%)}
+.cs.fit.bot .in-st{top:calc(50% - 38*var(--u));height:calc(var(--bh)*var(--u));transform:translateY(-50%)}
+.cs .ft-st{position:absolute;left:0;right:0;bottom:0;height:calc(76*var(--u))}
+.hlc{display:flex;justify-content:space-between}
+.hlc img{width:calc(62*var(--u));height:calc(62*var(--u));border-radius:50%;opacity:0;transform:scale(.4)}
+.hlc.in img{animation:pop .55s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*80ms)}
+.st4>div{border-radius:calc(34*var(--u))!important}.st4 img{border-radius:calc(26*var(--u))!important;transition:none}
+.st4{transition:translate .45s cubic-bezier(.2,.7,.2,1)!important}.st4:hover{translate:0 calc(-12*var(--u));rotate:-2deg}
+.cs.fill .in-st{top:0;bottom:0;height:auto;transform:none}
+.cs.fill .ph{top:0!important;height:100%!important}
+.mb{display:grid;grid-template-columns:368fr 412fr 586fr;grid-template-rows:378fr 381fr;font-family:Manrope,sans-serif}
+.mb>div{overflow:hidden;padding:calc(34*var(--u)) calc(36*var(--u))}
+.mb-l{font:700 calc(11*var(--u)) Manrope,sans-serif;letter-spacing:.3em;margin-bottom:calc(14*var(--u))}
+.mb-a,.mb-d{background:#173F36;color:#F7F2E8}
+.mb-a{grid-area:1/1}.mb-b{grid-area:1/2;background:#fff}.mb-c{grid-area:1/3/3/4;background:#F7F2E8}.mb-d{grid-area:2/1}.mb-e{grid-area:2/2;background:#fff}
+.mb-a{padding-top:calc(60*var(--u))!important}
+.mb-n{font:500 calc(76*var(--u))/.95 'Cormorant Garamond',serif}
+.mb-r{height:calc(1.5*var(--u));background:#C7A76B;margin:calc(22*var(--u)) 0}
+.mb-s{font:500 calc(12*var(--u))/1.6 Manrope,sans-serif;letter-spacing:.35em}
+.mb-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(14*var(--u))}
+.mb-sw i{display:block;height:calc(92*var(--u));border-radius:calc(4*var(--u));border:1px solid #e6e0d2}
+.mb-sw b{display:block;font:600 calc(13*var(--u)) Manrope,sans-serif;color:#2D3028;margin-top:calc(6*var(--u))}
+.mb-sw small{font:400 calc(11*var(--u)) Manrope,sans-serif;color:#655F51}
+.mb-ph{display:grid;grid-template-columns:1fr 1fr;gap:calc(12*var(--u))}
+.mb-ph div{height:calc(190*var(--u));padding:calc(14*var(--u));display:flex;flex-direction:column;justify-content:space-between;font:400 calc(13*var(--u))/1.4 Manrope,sans-serif}
+.mb-ph span{font-size:calc(10*var(--u));letter-spacing:.2em;font-weight:700}
+.mb-do{display:grid;grid-template-columns:1fr 1fr;gap:calc(20*var(--u));margin-top:calc(26*var(--u));color:#2D3028}
+.mb-do p{font:400 calc(13*var(--u))/1.5 Manrope,sans-serif;margin:0 0 calc(6*var(--u))}
+.mb-d{display:flex;flex-direction:column;justify-content:center;gap:calc(10*var(--u))}
+.mb-q{font:italic 500 calc(36*var(--u))/1.12 'Cormorant Garamond',serif;margin-bottom:calc(14*var(--u))}
+.mb-f{font:400 calc(25*var(--u))/1.3 'Cormorant Garamond',serif}
+.mb-t{display:flex;gap:calc(18*var(--u));align-items:flex-end;padding:calc(12*var(--u)) 0;border-bottom:1px solid #DCD4C3;color:#2D3028}
+.mb-t:last-child{border:0}
+.mb-t small{font:400 calc(11*var(--u)) Manrope,sans-serif;color:#655F51}
+.aa1{font:400 calc(84*var(--u))/.85 'Cormorant Garamond',serif;color:#173F36}
+.aa2{font:600 calc(58*var(--u))/.9 Manrope,sans-serif;color:#173F36}
+.mb-tq{font:500 calc(24*var(--u))/1.1 'Cormorant Garamond',serif;color:#173F36}
+.mb-tl{font:600 calc(11*var(--u)) Manrope,sans-serif;letter-spacing:.28em}
+.mb-tb{font:400 calc(13*var(--u))/1.4 Manrope,sans-serif}
+.mph{filter:drop-shadow(0 calc(20*var(--u)) calc(30*var(--u)) rgba(0,0,0,.22))}
+.mph>div{position:absolute;inset:0;background:#1c1c1e;border-radius:calc(42*var(--u));padding:calc(10*var(--u))}
+.mph img{position:static!important;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(32*var(--u))}
+.nav .logo{display:inline-flex;align-items:center;gap:10px}
+.nav .logo img{width:30px;height:30px;object-fit:contain}
+</style>
+<!-- HOME -->
+<style>
+.hero{min-height:calc(100svh - 64px);display:grid;place-items:center;padding:24px 0}
+.hero h1{display:flex;align-items:center;justify-content:center;font-size:clamp(26px,8vw,96px);letter-spacing:-.03em;white-space:nowrap}
+.hero h1 span{position:relative;z-index:1}
+.hero .duck{width:clamp(120px,24vw,340px);margin:0 clamp(-50px,-3vw,-14px);position:relative;z-index:2}
+.hero h1 .l{animation:inL 1s cubic-bezier(.2,.7,.2,1) both}.hero h1 .r{animation:inR 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inL{from{opacity:0;transform:translateX(-60px)}}@keyframes inR{from{opacity:0;transform:translateX(60px)}}
+.sec-h{font-size:clamp(32px,4.4vw,56px);margin-bottom:clamp(24px,4vw,48px)}
+.projects{padding:clamp(40px,8vw,100px) 0}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.pgrid::before{content:"";position:absolute;left:50%;top:5%;bottom:5%;width:2px;background:#000}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:18px;text-decoration:none;padding:24px 12px}
+.pcard h3{font-size:clamp(20px,2.4vw,30px)}
+.pcard img{width:clamp(110px,16vw,200px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover img{transform:translateY(-10px) rotate(-6deg) scale(1.06)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid #000;border-radius:999px;padding:8px 22px;font-size:16px;font-weight:400;transition:background .25s,color .25s}
+.pcard:hover .pill,.pill:hover{background:#000;color:#fff}
+.strip{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip figure{margin:0;overflow:hidden;aspect-ratio:3/4.7}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.strip figure:hover img{transform:scale(1.06)}
+.words{position:relative;padding:clamp(70px,10vw,140px) 0;overflow:hidden}
+.words .wb{position:relative;height:clamp(200px,24vw,320px)}
+.words p{position:absolute;font:900 clamp(22px,3.6vw,48px)/1 var(--h);letter-spacing:-.04em;white-space:nowrap}
+.words sup{font-size:.55em}
+.words .w1{left:0;top:0}.words .w2{left:3%;top:36%}.words .w3{right:0;top:20%}.words .w4{right:4%;top:62%}
+.words .duck{position:absolute;left:28%;top:18%;width:clamp(140px,22vw,300px);z-index:2}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}.pgrid::before{display:none}.strip{grid-template-columns:1fr 1fr}.strip figure:last-child{display:none}.words .wb{height:250px}.words p{font-size:24px}.words .w3{top:24%}.words .w2{top:50%;left:0}.words .w4{top:78%;right:0}.words .duck{left:30%;top:22%;width:120px}}
+</style>
+<section class="view" id="v-home"><div class="canva"><section class="cs fit" id="s-PBHzdG3fxk5GRrVy"><div class="st" style="--sh:865;background:#ffffff"><div class="in-st"><h2 class="e rv t" style="--x:700.69;--y:425.83;--w:545.89;--h:88.68;--i:5;--fs:73.95;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">KHOK</h2><h2 class="e rv t" style="--x:119.42;--y:427.79;--w:545.89;--h:88.68;--i:6;--fs:73.95;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">ZHASMIN</h2><div class="e rv dk" style="--x:427.74;--y:197.22;--w:545.89;--h:545.89;--i:4"><img class="duck" src="img/duck-sq.png" alt="" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div></div></div></section><section class="cs fit" id="s-PBT9zZYCfjgL44YP"><div class="st" style="--sh:821;background:#ffffff" id="projects"><div class="in-st"><div class="e rv" style="--x:465.25;--y:439.41;--w:436.22;--h:3;--i:6;rotate:-90deg;height:calc(3*var(--u));background:#000000"></div><div class="e rv g-gm pl sh" style="--x:231.09;--y:569.46;--w:154.09;--h:67.57;--i:7;background:transparent;border-radius:calc(36*var(--u));border:calc(3*var(--u)) solid #000000"><span class="in t" style="--fs:22.67;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">see more</span></div><div class="e rv g-gd pl sh" style="--x:967.78;--y:569.46;--w:146.64;--h:67.57;--i:8;background:transparent;border-radius:calc(36*var(--u));border:calc(3*var(--u)) solid #000000"><span class="in t" style="--fs:22.67;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">see more</span></div><div class="e rv g-gm sh" style="--x:192.01;--y:303.07;--w:232.96;--h:232.96;--i:3;background:#021647;border-radius:50%"></div><div class="e rv g-gd ph" style="--x:925.36;--y:303.07;--w:231.48;--h:231.48;--i:4"><img src="img/logo-md.png" alt="Maria Dwyer MD monogram" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div><h2 class="e rv t" style="--x:75.89;--y:49.12;--w:232.24;--h:65.96;--i:0;--fs:55.2;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">projects.</h2><h2 class="e rv g-gm t" style="--x:217.03;--y:391.98;--w:182.92;--h:55.13;--i:5;--fs:46;font-family:var(--pop);font-weight:700;line-height:1.4;letter-spacing:0em;text-align:center;color:#f62c04;white-space:nowrap">meraki.</h2><p class="e rv g-gm t" style="--x:249.28;--y:244.99;--w:118.43;--h:42.8;--i:2;--fs:36;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">meraki</p><p class="e rv g-gd t" style="--x:935.43;--y:244.99;--w:211.33;--h:42.8;--i:1;--fs:36;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">maria dwyer</p><a class="ov ov-gm" href="#meraki" aria-label="Meraki project" style="--x:150;--y:230;--w:400;--h:420"></a><a class="ov ov-gd" href="#maria-dwyer" aria-label="Maria Dwyer project" style="--x:860;--y:230;--w:400;--h:420"></a></div></div></section><section class="cs" id="s-PBJZr24Vktycx6tf"><div class="st" style="--sh:768;background:#ffffff"><div class="in-st"><div class="e ph rv" style="--x:0;--y:0;--w:455;--h:768;--i:0"><img src="img/strip-1.jpg" alt="Zhasmin, photo 1" style="left:0;top:0;width:100%;height:100%"></div><div class="e ph rv" style="--x:455;--y:0;--w:455;--h:768;--i:1"><img src="img/strip-2.jpg" alt="Zhasmin, photo 2" style="left:0;top:0;width:100%;height:100%"></div><div class="e ph rv" style="--x:911;--y:0;--w:456;--h:768;--i:2"><img src="img/strip-3.jpg" alt="Zhasmin, photo 3" style="left:0;top:0;width:100%;height:100%"></div><p class="e t" style="--x:45.73;--y:716.96;--w:161.34;--h:24.73;--i:3;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">by zhasmin khok</p><p class="e t" style="--x:1112.06;--y:716.96;--w:227.75;--h:24.73;--i:4;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">2026 all rights reserved</p></div></div></section><section class="cs fit bot" id="s-PBHLLm3HbZY761QJ"><div class="st" style="--sh:912;background:#ffffff"><div class="in-st" style="--bh:550.22"><h2 class="e rv t" style="--x:739.12;--y:391.11;--w:550.22;--h:88.6;--i:4;--fs:74.54;font-family:var(--hv);font-weight:900;line-height:0.92;letter-spacing:-0.02em;text-align:center;color:#000000;white-space:nowrap;white-space:nowrap">social media</h2><h2 class="e rv t" style="--x:756.54;--y:159.11;--w:550.22;--h:156.34;--i:2;--fs:74.54;font-family:var(--hv);font-weight:900;line-height:0.92;letter-spacing:-0.02em;text-align:center;color:#000000;white-space:nowrap">digital marketing</h2><h2 class="e rv t" style="--x:23.54;--y:35.11;--w:859.69;--h:84.18;--i:1;--fs:70.24;font-family:var(--hv);font-weight:900;line-height:0.92;letter-spacing:-0.02em;text-align:center;color:#000000;white-space:nowrap;white-space:nowrap">4<sup>th</sup> year student at TU Dublin </h2><h2 class="e rv t" style="--x:30.22;--y:277.11;--w:550.22;--h:88.6;--i:3;--fs:74.54;font-family:var(--hv);font-weight:900;line-height:0.92;letter-spacing:-0.02em;text-align:center;color:#000000;white-space:nowrap;white-space:nowrap">graphic design</h2><div class="e rv dk" style="--x:421.9;--y:0.00;--w:550.22;--h:550.22;--i:0"><img class="duck" src="img/duck-sq.png" alt="" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div></div><div class="ft-st"><div class="e bar sh" style="--x:0;--y:0.39;--w:1366;--h:75.61;--i:5;background:#000000;border-radius:calc(0*var(--u))"></div><p class="e t" style="--x:1112.06;--y:24.96;--w:227.75;--h:24.73;--i:7;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">2026 all rights reserved</p><p class="e t" style="--x:39.07;--y:24.96;--w:541.38;--h:24.73;--i:6;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">by zhasmin khok  |  pro-kachka your marketing</p></div></div></section></div><div class="flow">
+<div class="hero"><h1><span class="l">ZHASMIN</span><img class="duck" src="img/duck.png" alt="Yellow rubber duck"><span class="r">KHOK</span></h1></div>
+<div class="projects" id="projects-m"><div class="wrap">
+<h2 class="sec-h rv">projects.</h2>
+<div class="pgrid">
+<a class="pcard rv" href="#meraki"><h3>meraki</h3><img src="img/logo-meraki.png" alt="Meraki logo"><span class="pill">see more</span></a>
+<a class="pcard rv" style="--i:2" href="#maria-dwyer"><h3>maria dwyer</h3><img src="img/logo-md.png" alt="Maria Dwyer MD monogram"><span class="pill">see more</span></a>
+</div></div></div>
+<div class="strip">
+<figure class="rv"><img src="img/me-1.jpg" alt="Zhasmin on stone steps in a black graphic t-shirt"></figure>
+<figure class="rv" style="--i:1"><img src="img/me-2.jpg" alt="Zhasmin crouching at night in a fur jacket"></figure>
+<figure class="rv" style="--i:2"><img src="img/me-3.jpg" alt="Zhasmin on a cobbled Dublin street"></figure>
+</div>
+<div class="words"><div class="wrap"><div class="wb">
+<p class="w1 rv">4<sup>th</sup> year student at TU Dublin</p>
+<p class="w3 rv" style="--i:1">digital marketing</p>
+<p class="w2 rv" style="--i:2">graphic design</p>
+<p class="w4 rv" style="--i:3">social media</p>
+<img class="duck" src="img/duck.png" alt="">
+</div></div></div>
+</div></section>
+
+<!-- SHARED PROJECT STYLES -->
+<style>
+.phead{padding:clamp(40px,7vw,80px) 0 clamp(30px,5vw,60px);text-align:center}
+.phead h1{font-size:clamp(40px,6vw,76px)}
+.phead .sub{font-size:clamp(16px,1.8vw,22px);margin-top:4px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);text-align:left;margin-top:clamp(40px,7vw,90px)}
+.cols h2{font-size:clamp(26px,3.6vw,48px);margin-bottom:10px}
+.cols ul{list-style:none;margin:0;padding:0;font-size:clamp(15px,1.6vw,20px);line-height:1.3}
+.cols p{font-size:clamp(15px,1.5vw,18px)}
+.dl-sec{padding:clamp(60px,9vw,120px) 0}
+.dl{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,48px);text-decoration:none;cursor:pointer;background:none;border:0;font:inherit;color:inherit;margin:0 auto}
+.dl .fold{width:clamp(130px,18vw,220px);text-align:center;font-size:15px}
+.dl svg{width:100%;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.dl:hover svg{transform:translateY(-8px) rotate(-3deg)}
+.dl strong{font:900 clamp(34px,4.6vw,58px)/.9 var(--h);letter-spacing:-.02em;text-align:left}
+.dl .note{display:block;font:300 13px var(--b);letter-spacing:0;color:var(--soft);margin-top:6px}
+.chap{display:flex;align-items:baseline;gap:.4em;font-size:clamp(30px,4vw,52px);margin-bottom:clamp(20px,3vw,36px)}
+.chap b{font-weight:900}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+</style>
+
+<!-- MERAKI -->
+<style>
+.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:clamp(420px,56vw,768px)}
+.band>*{overflow:hidden}
+.band .az{background:var(--azure)}.band .az img{width:100%;height:100%;object-fit:cover}
+.band .mid{padding:clamp(20px,3vw,44px)}
+.band .mid h2,.band .nv h2{font-size:clamp(24px,2.8vw,40px);margin-bottom:10px}
+.band .mid p{font-size:clamp(15px,1.35vw,18px);margin-bottom:clamp(18px,3vw,36px)}
+.band .nv{background:var(--navy);color:#fff;padding:clamp(20px,3vw,44px)}
+.band .nv img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:clamp(16px,2.4vw,28px)}
+.band .nv h2{color:var(--azure)}
+.band .nv p{font-size:clamp(15px,1.35vw,18px)}
+.band .rv:nth-child(1){transform:translateX(-40px)}.band .rv:nth-child(3){transform:translateX(40px)}.band .rv.in{transform:none}
+.made{padding:clamp(50px,8vw,100px) 0 0}
+.made h2{font-size:clamp(30px,4vw,52px);margin-bottom:clamp(20px,3vw,36px)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.mgrid figure{margin:0}
+.mgrid .ph{overflow:hidden;aspect-ratio:4/5}
+.mgrid img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.mgrid figure:hover img{transform:scale(1.08)}
+.mgrid figcaption{font-size:14px;text-align:center;margin-top:10px;color:#333}
+@media(max-width:760px){.band{grid-template-columns:1fr 1fr}.band .az{display:none}.mgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.band{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-meraki"><div class="canva"><section class="cs fit" id="s-PB84B0sFWMnKSQ4H"><div class="st" style="--sh:772;background:#ffffff"><div class="in-st"><h2 class="e rv t" style="--x:415.26;--y:141.26;--w:535.47;--h:86.98;--i:4;--fs:72.54;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">MERAKI</h2><p class="e rv t" style="--x:-0;--y:212.83;--w:1366;--h:35.13;--i:5;--fs:29.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">marketing agency</p><p class="e rv t" style="--x:40.64;--y:449.96;--w:277.98;--h:81.24;--i:9;--fs:28;font-family:var(--bd);font-weight:300;line-height:0.87;letter-spacing:-0.067em;text-align:left;color:#000000">visual identity<br>logo design<br>colour palette</p><h2 class="e rv t" style="--x:40.64;--y:384;--w:331.78;--h:65.96;--i:8;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">main work:</h2><h2 class="e rv t" style="--x:531.19;--y:384;--w:331.78;--h:65.96;--i:6;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">secondary:</h2><p class="e rv t" style="--x:531.19;--y:449.96;--w:277.98;--h:56.96;--i:10;--fs:28;font-family:var(--bd);font-weight:300;line-height:0.88;letter-spacing:-0.067em;text-align:left;color:#000000">instagram<br>graphic design</p><h2 class="e rv t" style="--x:1021.74;--y:384;--w:331.78;--h:65.96;--i:7;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">bits:</h2><p class="e rv t" style="--x:1021.74;--y:449.96;--w:277.98;--h:152.96;--i:11;--fs:28;font-family:var(--bd);font-weight:300;line-height:0.88;letter-spacing:-0.067em;text-align:left;color:#000000">recommendations<br>tools to upgrade<br>strategy<br>event design<br>print (bingo cards)<br>presentation design</p></div></div></section><section class="cs" id="s-PBfbTJxJRfP98KNM"><div class="st" style="--sh:768;background:#ffffff"><div class="in-st"><div class="e ph rv" style="--x:0;--y:0;--w:465;--h:768;--i:0"><img src="img/meraki-panel.jpg" alt="Meraki logo on the agency's azure colour" style="left:0;top:0;width:100%;height:100%"></div><div class="e rv sh" style="--x:901.15;--y:0;--w:464.85;--h:768;--i:2;background:#021647;border-radius:calc(0*var(--u))"></div><div class="e rv ph" style="--x:913.07;--y:70.21;--w:438.24;--h:198.28;--i:4"><img src="img/mixer-group.jpg" alt="The Meraki team with first-year students at the First Year Mixer" style="left:-10.34%;top:-41.23%;width:115.53%;height:143.68%" loading="lazy"></div><h2 class="e rv t" style="--x:483.95;--y:41.98;--w:331.78;--h:57.4;--i:3;--fs:48;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the project.</h2><h2 class="e rv t" style="--x:483.95;--y:345.72;--w:331.78;--h:57.4;--i:9;--fs:48;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">my role.</h2><p class="e rv t" style="--x:483.95;--y:102.27;--w:364.83;--h:193.2;--i:5;--fs:20;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000">A student-led digital marketing agency set up by 13 final-year Digital Marketing students at TU Dublin Blanchardstown. Meraki is Greek for doing something with soul.</p><p class="e rv t" style="--x:483.95;--y:406.12;--w:389.87;--h:325.2;--i:11;--fs:20;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000">Brand Team, with Yuliia Mishakina. We designed how Meraki looks and feels: the fingerprint logo (no two of us think or create the same way), the colour palette built to sit alongside TU Dublin&#x27;s brand, and the look of our Instagram posts. I then carried the brand into our First Year Mixer, designing the event presentation and the bingo cards.</p><h2 class="e rv t" style="--x:913.07;--y:295.47;--w:356.98;--h:57.4;--i:7;--fs:48;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#0cb8cf;white-space:nowrap">first year mixer.</h2><p class="e rv t" style="--x:913.07;--y:369.66;--w:398.16;--h:193.2;--i:10;--fs:20;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff">On 4 November we hosted the first-year Digital Marketing students: cake baked by our team, bingo with prizes, a live poll on favourite modules and a mini open day showing our work.</p></div></div></section><section class="cs fit bot" id="s-PBx8jN79QdZVTXwv"><div class="st" style="--sh:1390;background:#ffffff"><div class="in-st" style="--bh:1060.53"><div class="e rv g-gf ph" style="--x:416.45;--y:790.70;--w:290.49;--h:241.1;--i:9"><img src="img/folder.png" alt="" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div><div class="e rv ph" style="--x:367.97;--y:104.39;--w:303.36;--h:379.2;--i:3"><img src="img/made-bingo.jpg" alt="A marked First Year Bingo card in a student&#x27;s hand" style="left:-0%;top:-21.09%;width:100%;height:142.18%" loading="lazy"></div><div class="e rv ph" style="--x:39.89;--y:104.39;--w:303.36;--h:379.2;--i:2"><img src="img/made-presentation.jpg" alt="First Year Mixer title slide on a classroom screen" style="left:-0%;top:-21.09%;width:100%;height:142.18%" loading="lazy"></div><div class="e rv ph" style="--x:696.33;--y:101.96;--w:303.36;--h:379.2;--i:1"><img src="img/made-openday.jpg" alt="Students at a table with a laptop showing our best work" style="left:-4.05%;top:-0%;width:222.16%;height:100%" loading="lazy"></div><div class="e rv ph" style="--x:1024.69;--y:104.39;--w:301.42;--h:376.77;--i:4"><img src="img/made-food.jpg" alt="A table of homemade cakes" style="left:-54.4%;top:0%;width:222.16%;height:100%" loading="lazy"></div><h2 class="e rv g-gf t" style="--x:745.54;--y:832.42;--w:204.01;--h:161.67;--i:10;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:0.88;letter-spacing:0em;text-align:left;color:#000000">more <br>in <br>detail</h2><p class="e rv t" style="--x:514.84;--y:1035.80;--w:93.71;--h:24.73;--i:11;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">download</p><h2 class="e rv t" style="--x:23.14;--y:0.00;--w:331.78;--h:57.4;--i:0;--fs:48;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">what I made.</h2><p class="e rv t" style="--x:64.57;--y:494.96;--w:248.91;--h:44.19;--i:5;--fs:21.33;font-family:var(--bd);font-weight:200;line-height:0.91;letter-spacing:0em;text-align:center;color:#000000">Event presentation in the Meraki brand.</p><p class="e rv t" style="--x:395.2;--y:494.96;--w:248.91;--h:44.19;--i:6;--fs:21.33;font-family:var(--bd);font-weight:200;line-height:0.91;letter-spacing:0em;text-align:center;color:#000000">Custom bingo cards, played on the day.</p><p class="e rv t" style="--x:726.1;--y:494.96;--w:248.91;--h:44.19;--i:7;--fs:21.33;font-family:var(--bd);font-weight:200;line-height:0.91;letter-spacing:0em;text-align:center;color:#000000">First year mixer: showing first years our work.</p><p class="e rv t" style="--x:1050.95;--y:494.96;--w:248.91;--h:44.19;--i:8;--fs:21.33;font-family:var(--bd);font-weight:200;line-height:0.91;letter-spacing:0em;text-align:center;color:#000000">Food organising for first year mixer</p><a class="ov dlf ov-gf" href="files/meraki-project-files.zip" target="_blank" rel="noopener" data-name="Meraki project files.zip" aria-label="Download Meraki project files" style="--x:410;--y:785.36;--w:560;--h:260"></a></div><div class="ft-st"><div class="e bar sh" style="--x:0;--y:0.39;--w:1366;--h:75.61;--i:12;background:#000000;border-radius:calc(0*var(--u))"></div><p class="e t" style="--x:1112.06;--y:24.96;--w:227.75;--h:24.73;--i:12;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">2026 all rights reserved</p><p class="e t" style="--x:31.89;--y:25.83;--w:541.38;--h:24.73;--i:12;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">by zhasmin khok  |  pro-kachka your marketing</p></div></div></section></div><div class="flow">
+<div class="phead"><div class="wrap">
+<h1 class="rv">MERAKI</h1><p class="sub rv">marketing agency</p>
+<div class="cols">
+<div class="rv"><h2>main work:</h2><ul><li>visual identity</li><li>logo design</li><li>colour palette</li></ul></div>
+<div class="rv" style="--i:1"><h2>secondary:</h2><ul><li>instagram</li><li>graphic design</li></ul></div>
+<div class="rv" style="--i:2"><h2>bits:</h2><ul><li>recommendations</li><li>tools to upgrade</li><li>strategy</li><li>event design</li><li>print (bingo cards)</li><li>presentation design</li></ul></div>
+</div></div></div>
+<div class="band">
+<div class="az rv"><img src="img/meraki-panel.jpg" alt="Meraki logo on the agency's azure brand colour"></div>
+<div class="mid rv" style="--i:1">
+<h2>the project.</h2><p>A student-led digital marketing agency set up by 13 final-year Digital Marketing students at TU Dublin Blanchardstown. Meraki is Greek for doing something with soul.</p>
+<h2>my role.</h2><p>Brand Team, with Yuliia Mishakina. We designed how Meraki looks and feels: the fingerprint logo (no two of us think or create the same way), the colour palette built to sit alongside TU Dublin's brand, and the look of our Instagram posts. I then carried the brand into our First Year Mixer, designing the event presentation and the bingo cards.</p>
+</div>
+<div class="nv rv" style="--i:2"><img src="img/mixer-group.jpg" alt="The Meraki team and first-year students at the First Year Mixer">
+<h2>first year mixer.</h2><p>On 4 November we hosted the first-year Digital Marketing students: cake baked by our team, bingo with prizes, a live poll on favourite modules and a mini open day showing our work.</p></div>
+</div>
+<div class="made"><div class="wrap">
+<h2 class="rv">what I made.</h2>
+<div class="mgrid">
+<figure class="rv"><div class="ph"><img src="img/made-presentation.jpg" alt="First Year Mixer title slide on a classroom screen"></div><figcaption>Event presentation in the Meraki brand.</figcaption></figure>
+<figure class="rv" style="--i:1"><div class="ph"><img src="img/made-bingo.jpg" alt="A marked First Year Bingo card in a student's hand"></div><figcaption>Custom bingo cards, played on the day.</figcaption></figure>
+<figure class="rv" style="--i:2"><div class="ph"><img src="img/made-openday.jpg" alt="Students at a table with a laptop showing our best work"></div><figcaption>First year mixer: showing first years our work.</figcaption></figure>
+<figure class="rv" style="--i:3"><div class="ph"><img src="img/made-food.jpg" alt="A table of homemade cakes and croissants"></div><figcaption>Food organising for first year mixer.</figcaption></figure>
+</div></div></div>
+<div class="dl-sec"><a class="dl rv" href="files/meraki-project-files.zip" data-name="Meraki project files.zip" target="_blank" rel="noopener">
+<span class="fold"><svg viewBox="0 0 220 170" aria-hidden="true"><path d="M8 22a14 14 0 0 1 14-14h58l16 16h102a14 14 0 0 1 14 14v8H8z" fill="#3a3a3a"/><rect x="8" y="34" width="204" height="128" rx="16" fill="#5c5c5c"/></svg>download</span>
+<strong>more<br>in<br>detail<span class="note">agency deck, mixer slides, carousel · 15 MB zip</span></strong></a></div>
+</div></section>
+
+<!-- MARIA DWYER -->
+<style>
+.story3{padding-bottom:clamp(40px,6vw,80px)}
+.story3 .cols{margin-top:0}
+.ch{padding:clamp(40px,6vw,80px) 0}
+.ch.iv{background:var(--ivory)}
+.mood{border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.14);width:100%}
+.feed{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,6vw,80px);align-items:center}
+.phone{background:#1c1c1e;border-radius:clamp(26px,3vw,40px);padding:clamp(7px,.8vw,11px);box-shadow:0 24px 50px rgba(0,0,0,.22);max-width:340px;justify-self:center;width:100%}
+.phone .scr{border-radius:clamp(20px,2.4vw,30px);overflow:hidden;background:#fff}
+.phone img{width:100%}
+.feed .phone .scr{aspect-ratio:9/18.5}.feed .phone img{height:100%;object-fit:cover;object-position:top}
+.feed h3{font-size:clamp(26px,3.2vw,42px);margin-bottom:12px}
+.feed p{font-size:clamp(16px,1.6vw,20px);max-width:34ch}
+.covers{display:flex;justify-content:center;gap:clamp(8px,1.6vw,22px);flex-wrap:wrap;margin-bottom:clamp(28px,4vw,50px)}
+.covers img{width:clamp(44px,5.4vw,70px);border-radius:50%;opacity:0;transform:scale(.4)}
+.covers.in img{animation:pop .55s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*80ms)}
+@keyframes pop{to{opacity:1;transform:none}}
+.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,40px)}
+.stories .phone{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stories .phone:hover{transform:translateY(-12px) rotate(-2deg)}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.details div{overflow:hidden;aspect-ratio:455/700}
+.details img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.details div:hover img{transform:scale(1.05)}
+@media(max-width:760px){.feed{grid-template-columns:1fr}.stories{grid-template-columns:1fr 1fr}}
+</style>
+<section class="view" id="v-maria-dwyer"><div class="canva"><section class="cs fit" id="s-PB3QkBlMznkDYkXq"><div class="st" style="--sh:1060;background:#ffffff"><div class="in-st"><h2 class="e rv t" style="--x:415.26;--y:153.93;--w:535.47;--h:86.98;--i:4;--fs:72.54;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">MARIA DWYER</h2><p class="e rv t" style="--x:0;--y:240.91;--w:1366;--h:35.13;--i:5;--fs:23.47;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">color &amp; style consultancy</p><p class="e rv t" style="--x:54.67;--y:485.56;--w:277.98;--h:61.18;--i:11;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:-0.067em;text-align:left;color:#000000">social media<br>website</p><h2 class="e rv t" style="--x:54.67;--y:419.6;--w:331.78;--h:65.96;--i:8;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">main work:</h2><h2 class="e rv t" style="--x:517.11;--y:412.02;--w:331.78;--h:65.96;--i:6;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">secondary:</h2><p class="e rv t" style="--x:517.11;--y:477.98;--w:277.98;--h:104.96;--i:9;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:0.88;letter-spacing:-0.067em;text-align:left;color:#000000">instagram redo<br>content creation<br>editing<br>website ui/ux</p><h2 class="e rv t" style="--x:992.66;--y:412.02;--w:331.78;--h:65.96;--i:7;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">bits:</h2><p class="e rv t" style="--x:992.66;--y:477.98;--w:277.98;--h:152.96;--i:10;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:0.88;letter-spacing:-0.067em;text-align:left;color:#000000">recommendations<br>tools to upgrade<br>strategy<br>photo direction<br>content plan<br>highlight + story design</p><h2 class="e rv t" style="--x:54.67;--y:700.69;--w:331.78;--h:65.96;--i:12;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the client.</h2><h2 class="e rv t" style="--x:517.11;--y:693.11;--w:331.78;--h:65.96;--i:12;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">what I did.</h2><h2 class="e rv t" style="--x:992.66;--y:693.11;--w:331.78;--h:65.96;--i:12;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the result.</h2><p class="e rv t" style="--x:54.67;--y:783.97;--w:360.6;--h:149.48;--i:12;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.067em;text-align:left;color:#000000">Dublin colour and style consultant, ex-Brown Thomas and Max Mara. Colour, style, wardrobe and shopping sessions.</p><p class="e rv t" style="--x:517.11;--y:776.39;--w:375.28;--h:265.48;--i:12;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.067em;text-align:left;color:#000000">Rebuilt her Instagram around &quot;style that feels distinctly yours&quot;: brand kit, monogram, post styles, feed plan, highlight covers and story sets.<br>I also made UI/UX improvements to Maria&#x27;s existing website, working within the platform she wanted to keep.</p><p class="e rv t" style="--x:992.66;--y:776.39;--w:331.78;--h:178.48;--i:12;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.067em;text-align:left;color:#000000">Within days of the refresh, Maria&#x27;s followers were messaging to say how much they loved the new look. Her posts started getting more views and more engagement.</p></div></div></section><section class="cs" id="s-PB3QkBlMznkDYkXq-b"><div class="st" style="--sh:2687;background:#ffffff"><div class="in-st"><div class="e rv" style="--x:0;--y:1064;--w:1366;--h:733;background:#F7F2E8"></div><div class="e rv ph mph" style="--x:152;--y:1140;--w:318;--h:650;--i:1"><div><img src="img/maria-profile.jpg" alt="Maria's new Instagram profile with highlight icons and the first rows of the planned feed"></div></div><div class="e hlc" id="covers-c" style="--x:358;--y:2089;--w:650;--h:62"><img src="img/hl-about.jpg" alt="about highlight cover" style="--i:0"><img src="img/hl-services.jpg" alt="services highlight cover" style="--i:1"><img src="img/hl-prices.jpg" alt="prices highlight cover" style="--i:2"><img src="img/hl-colour.jpg" alt="colour highlight cover" style="--i:3"><img src="img/hl-reviews.jpg" alt="reviews highlight cover" style="--i:4"><img src="img/hl-vouchers.jpg" alt="vouchers highlight cover" style="--i:5"><img src="img/hl-events.jpg" alt="events highlight cover" style="--i:6"><img src="img/hl-book.jpg" alt="book highlight cover" style="--i:7"></div><div class="e rv ph mph st4" style="--x:73;--y:2181;--w:272;--h:468;--i:0"><div><img src="img/story-meet.jpg" alt="Story: Meet Maria"></div></div><div class="e rv ph mph st4" style="--x:389;--y:2181;--w:272;--h:468;--i:1"><div><img src="img/story-colour.jpg" alt="Story: Colour Consultation, 90 minutes, 200 euro"></div></div><div class="e rv ph mph st4" style="--x:705;--y:2181;--w:272;--h:468;--i:2"><div><img src="img/story-review.jpg" alt="Story: Client review from Amanda"></div></div><div class="e rv ph mph st4" style="--x:1021;--y:2181;--w:272;--h:468;--i:3"><div><img src="img/story-how.jpg" alt="Story: How colour analysis works"></div></div><h2 class="e rv t" style="--x:118.57;--y:41.24;--w:331.78;--h:65.96;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the brand.</h2><h2 class="e rv t" style="--x:116.74;--y:979.52;--w:331.78;--h:65.96;--i:8;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the feed.</h2><h2 class="e rv t" style="--x:658.82;--y:1333.92;--w:478.78;--h:60.76;--i:10;--fs:51.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">three post styles</h2><p class="e rv t" style="--x:658.82;--y:1409.46;--w:489.11;--h:149.48;--i:11;--fs:28;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.067em;text-align:left;color:#000000">Quotes, style tips and client reviews, mixed with reels of real sessions.<br> Maria&#x27;s face in most posts, colour coming from the clothes, and no reposted store videos or stock photos.</p><h2 class="e rv t" style="--x:114.54;--y:1901.24;--w:476.82;--h:65.96;--i:12;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the highlights.</h2><div class="e rv mb" style="--x:0;--y:130;--w:1366;--h:759;--i:3"><div class="mb-a"><div class="mb-l" style="color:#C7A76B">MOODBOARD</div><div class="mb-n">Maria<br>Dwyer</div><div class="mb-r"></div><div class="mb-s">COLOUR AND STYLE<br>CONSULTANT</div></div><div class="mb-b"><div class="mb-l" style="color:#7A5F2A">COLOUR PALETTE</div><div class="mb-sw"><div><i style="background:#173F36"></i><b>Forest green</b><small>#173F36 · main</small></div><div><i style="background:#F7F2E8"></i><b>Ivory</b><small>#F7F2E8 · background</small></div><div><i style="background:#C7A76B"></i><b>Soft gold</b><small>#C7A76B · lines, icons</small></div><div><i style="background:#DCD4C3"></i><b>Sand</b><small>#DCD4C3</small></div><div><i style="background:#2D3028"></i><b>Charcoal</b><small>#2D3028 · text</small></div><div><i style="background:#832A1A"></i><b>Rust</b><small>#832A1A · small accent</small></div></div></div><div class="mb-c"><div class="mb-l" style="color:#7A5F2A">PHOTO DIRECTION</div><div class="mb-ph"><div style="background:#5E3566;color:#F7F2E8"><span>PHOTO</span>Maria in bold colour against a plain backdrop, like her profile photo</div><div style="background:#DCD4C3;color:#2D3028"><span>PHOTO</span>Colour drapes and fabric swatches, close up</div><div style="background:#E9E1D0;color:#2D3028"><span>PHOTO</span>Real clients in natural light, smiling, mid-session</div><div style="background:#2D3028;color:#F7F2E8"><span>PHOTO</span>Shop floor, fitting room and wardrobe rail moments</div></div><div class="mb-do"><div><div class="mb-l" style="color:#173F36">DO</div><p>Show Maria's face in most posts</p><p>Let the colour come from the clothes</p><p>Use the two brand fonts on every text post</p><p>Keep backgrounds clean and bright</p></div><div><div class="mb-l" style="color:#832A1A">AVOID</div><p>Reposted store videos with watermarks</p><p>Holiday and scenery snaps</p><p>Stock photos of strangers</p><p>Black bars around videos</p></div></div></div><div class="mb-d"><div class="mb-q">Style that feels distinctly yours.</div><div class="mb-l" style="color:#C7A76B">THE FEELING</div><div class="mb-f">Confident. Warm. Considered. Timeless. Personal.</div></div><div class="mb-e"><div class="mb-l" style="color:#7A5F2A">TYPOGRAPHY</div><div class="mb-t"><span class="aa1">Aa</span><div><div class="mb-tq">Buy less. Buy better. Wear more.</div><small>Cormorant Garamond · headlines and quotes</small></div></div><div class="mb-t"><span class="aa2">Aa</span><div><div class="mb-tl">SHAPE · COLOUR · CONFIDENCE</div><div class="mb-tb">Honest guidance, delivered with warmth and respect.</div><small>Manrope · labels in spaced capitals, body text</small></div></div></div></div><h2 class="e rv t" style="--x:30.15;--y:41.24;--w:78.43;--h:65.96;--i:0;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">01</h2><h2 class="e rv t" style="--x:28.31;--y:979.52;--w:78.43;--h:65.96;--i:7;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">02</h2><h2 class="e rv t" style="--x:28.31;--y:1901.24;--w:78.43;--h:65.96;--i:12;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">03</h2></div></div></section><section class="cs fit" id="s-PBxzJVdPT8R7YzHd"><div class="st" style="--sh:949;background:#ffffff"><div class="in-st"><div class="e rv ph" style="--x:0;--y:183.31;--w:455.11;--h:767.7;--i:3"><img src="img/detail-1.jpg" alt="Meet Maria story" style="left:0%;top:-4.3%;width:100%;height:105.39%" loading="lazy"></div><div class="e rv ph" style="--x:455.11;--y:183.31;--w:455.56;--h:768;--i:4"><img src="img/detail-2.jpg" alt="Colour Consultation story" style="left:0%;top:0%;width:100%;height:105.45%" loading="lazy"></div><div class="e rv ph" style="--x:910.89;--y:183.31;--w:455.11;--h:768;--i:2"><img src="img/detail-3.jpg" alt="Colour quote story" style="left:0%;top:0%;width:100%;height:105.35%" loading="lazy"></div><h2 class="e rv t" style="--x:126.62;--y:102.9;--w:194.52;--h:65.96;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">details.</h2><h2 class="e rv t" style="--x:40.39;--y:102.9;--w:78.43;--h:65.96;--i:0;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">04</h2></div></div></section><section class="cs fit bot" id="s-PBWWzMzzmsnMWBBp"><div class="st" style="--sh:768;background:#ffffff"><div class="in-st" style="--bh:274.93"><div class="e rv g-gf ph" style="--x:416.45;--y:5.10;--w:290.49;--h:241.1;--i:0"><img src="img/folder.png" alt="" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div><h2 class="e rv g-gf t" style="--x:745.54;--y:46.82;--w:204.01;--h:161.67;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:0.88;letter-spacing:0em;text-align:left;color:#000000">more <br>in <br>detail</h2><p class="e rv t" style="--x:514.84;--y:250.20;--w:93.71;--h:24.73;--i:2;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">download</p><a class="ov dlf ov-gf" href="files/maria-dwyer-project-files.zip" target="_blank" rel="noopener" data-name="Maria Dwyer project files.zip" aria-label="Download Maria Dwyer project files" style="--x:410;--y:0.00;--w:560;--h:260"></a></div><div class="ft-st"><div class="e bar sh" style="--x:0;--y:0.39;--w:1366;--h:75.61;--i:3;background:#000000;border-radius:calc(0*var(--u))"></div><p class="e t" style="--x:1112.06;--y:24.96;--w:227.75;--h:24.73;--i:4;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">2026 all rights reserved</p><p class="e t" style="--x:31.32;--y:25.83;--w:541.38;--h:24.73;--i:5;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">by zhasmin khok  |  pro-kachka your marketing</p></div></div></section></div><div class="flow">
+<div class="phead"><div class="wrap">
+<h1 class="rv">MARIA DWYER</h1><p class="sub rv">colour &amp; style consultancy</p>
+<div class="cols">
+<div class="rv"><h2>main work:</h2><ul><li>social media</li><li>website</li></ul></div>
+<div class="rv" style="--i:1"><h2>secondary:</h2><ul><li>instagram redo</li><li>content creation</li><li>editing</li><li>website ui/ux</li></ul></div>
+<div class="rv" style="--i:2"><h2>bits:</h2><ul><li>recommendations</li><li>tools to upgrade</li><li>strategy</li><li>photo direction</li><li>content plan</li><li>highlight + story design</li></ul></div>
+</div></div></div>
+<div class="story3"><div class="wrap"><div class="cols">
+<div class="rv"><h2>the client.</h2><p>Dublin colour and style consultant, ex-Brown Thomas and Max Mara. Colour, style, wardrobe and shopping sessions.</p></div>
+<div class="rv" style="--i:1"><h2>what I did.</h2><p>Rebuilt her Instagram around "style that feels distinctly yours": brand kit, monogram, post styles, feed plan, highlight covers and story sets. I also made UI/UX improvements to Maria's existing website, working within the platform she wanted to keep.</p></div>
+<div class="rv" style="--i:2"><h2>the result.</h2><p>Within days of the refresh, Maria's followers were messaging to say how much they loved the new look. Her posts started getting more views and more engagement.</p></div>
+</div></div></div>
+<div class="ch"><div class="wrap">
+<h2 class="chap rv"><b>01</b> the brand.</h2>
+<img class="mood rv" src="img/maria-moodboard.jpg" alt="Maria Dwyer moodboard: forest green, ivory and gold palette, Cormorant Garamond and Manrope type, post styles and photo direction">
+</div></div>
+<div class="ch iv"><div class="wrap">
+<h2 class="chap rv"><b>02</b> the feed.</h2>
+<div class="feed">
+<div class="phone rv"><div class="scr"><img src="img/maria-profile.jpg" alt="Maria's new Instagram profile with highlight icons and the first rows of the planned feed"></div></div>
+<div class="rv" style="--i:1"><h3>three post styles.</h3><p>Quotes, style tips and client reviews, mixed with reels of real sessions. Maria's face in most posts, colour coming from the clothes, and no reposted store videos or stock photos.</p></div>
+</div></div></div>
+<div class="ch"><div class="wrap">
+<h2 class="chap rv"><b>03</b> the highlights.</h2>
+<div class="covers" id="covers"></div>
+<div class="stories">
+<div class="phone rv"><div class="scr"><img src="img/story-meet.jpg" alt="Story: Meet Maria"></div></div>
+<div class="phone rv" style="--i:1"><div class="scr"><img src="img/story-colour.jpg" alt="Story: Colour Consultation, 90 minutes, 200 euro"></div></div>
+<div class="phone rv" style="--i:2"><div class="scr"><img src="img/story-review.jpg" alt="Story: client review from Amanda"></div></div>
+<div class="phone rv" style="--i:3"><div class="scr"><img src="img/story-how.jpg" alt="Story: how colour analysis works"></div></div>
+</div></div></div>
+<div class="ch" style="padding-bottom:0"><div class="wrap"><h2 class="chap rv"><b>04</b> details.</h2></div>
+<div class="details">
+<div class="rv"><img src="img/detail-1.jpg" alt="Meet Maria story with her portrait"></div>
+<div class="rv" style="--i:1"><img src="img/detail-2.jpg" alt="Colour Consultation booking story"></div>
+<div class="rv" style="--i:2"><img src="img/detail-3.jpg" alt="Quote story with colour swatches"></div>
+</div></div>
+<div class="dl-sec"><a class="dl rv" href="files/maria-dwyer-project-files.zip" data-name="Maria Dwyer project files.zip" target="_blank" rel="noopener">
+<span class="fold"><svg viewBox="0 0 220 170" aria-hidden="true"><path d="M8 22a14 14 0 0 1 14-14h58l16 16h102a14 14 0 0 1 14 14v8H8z" fill="#3a3a3a"/><rect x="8" y="34" width="204" height="128" rx="16" fill="#5c5c5c"/></svg>download</span>
+<strong>more<br>in<br>detail<span class="note">full Instagram brand kit · 5 MB zip</span></strong></a></div>
+</div></section>
+
+<!-- ABOUT -->
+<style>
+.ahero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(40px,7vw,90px) 0}
+.ahero h1{font-size:clamp(44px,6vw,80px);line-height:.95;margin-bottom:18px}
+.ahero p{font-size:clamp(16px,1.6vw,20px);max-width:36ch}
+.ahero img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.do{padding-bottom:clamp(50px,8vw,100px)}
+.do .row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;border-top:2px solid #000;padding:clamp(16px,2.4vw,28px) 0;align-items:center}
+.do .row:last-child{border-bottom:2px solid #000}
+.do h3{font-size:clamp(24px,3vw,40px)}
+.do p{font-size:clamp(15px,1.5vw,18px)}
+.why{background:var(--yellow);padding:clamp(50px,8vw,100px) 0;overflow:hidden;position:relative}
+.why h2{font-size:clamp(28px,3.4vw,44px)}
+.why .stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.8fr);align-items:center;gap:16px;margin:clamp(16px,3vw,40px) 0}
+.why .duck{width:100%;max-width:340px}
+.why .d1{opacity:0;transform:translateX(-120%)}.why.in .d1{animation:waddle 1.6s ease-out forwards,wiggle 1.6s ease-in-out 1.6s infinite}
+.why .d2{transform:scaleX(-1);justify-self:end;max-width:260px}.why .d2 img{width:100%}
+.why .d2 .duck{animation-delay:-.8s}
+@keyframes waddle{0%{opacity:1;transform:translateX(-120%) rotate(-7deg)}20%{transform:translateX(-90%) rotate(7deg)}40%{transform:translateX(-60%) rotate(-7deg)}60%{transform:translateX(-30%) rotate(7deg)}80%{transform:translateX(-8%) rotate(-7deg)}100%{opacity:1;transform:none}}
+.why .eq{font:900 clamp(32px,4.6vw,64px)/1.1 var(--h);letter-spacing:-.02em}
+.why .eq .pk{display:inline-block;background:#000;color:var(--yellow);border-radius:14px;padding:0 .25em;margin-left:.15em}
+.why p.ex{font-size:clamp(16px,1.6vw,20px);max-width:62ch}
+.how{padding:clamp(50px,8vw,100px) 0}
+.how .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.how .n{font:900 clamp(44px,6vw,80px)/1 var(--h)}
+.how h3{font-size:clamp(20px,2.2vw,28px);margin:8px 0}
+.now{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:clamp(50px,8vw,90px)}
+.now h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:6px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border:2px solid #000;border-radius:999px;font:600 17px var(--b);text-decoration:none;background:#fff;color:#000;cursor:pointer;transition:background .25s,color .25s}
+.btn.k,.btn:hover{background:#000;color:#fff}.btn.k:hover{background:#fff;color:#000}
+.btn svg,.box svg{width:1em;height:1em;transition:transform .3s}
+.btn:hover svg,.box:hover svg{transform:translate(3px,-3px)}
+.btn:hover svg.dn,.box:hover svg.dn{transform:translateY(4px)}
+@media(max-width:760px){.ahero,.do .row{grid-template-columns:1fr}.how .g{grid-template-columns:1fr}.why .stage{grid-template-columns:1fr 1fr}.why .stage>.mid{grid-column:1/-1;order:3}}
+</style>
+<section class="view" id="v-about"><div class="canva"><section class="cs" id="s-PB98FV8ydxhXcQKh"><div class="st" style="--sh:2934;background:#ffffff"><div class="in-st"><div class="e rv ph" style="--x:709.51;--y:196.59;--w:546.98;--h:408.84;--i:4"><img src="img/about-hero.jpg" alt="Zhasmin crouching at night in a fur jacket" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div><div class="e rv" style="--x:76.8;--y:920.38;--w:1179.69;--h:2;--i:10;rotate:-0deg;height:calc(2*var(--u));background:#000000"></div><div class="e rv" style="--x:76.8;--y:1061.34;--w:1179.69;--h:2;--i:12;rotate:-0deg;height:calc(2*var(--u));background:#000000"></div><div class="e rv" style="--x:76.8;--y:1202.29;--w:1179.69;--h:2;--i:12;rotate:-0deg;height:calc(2*var(--u));background:#000000"></div><div class="e rv" style="--x:76.8;--y:1343.25;--w:1179.69;--h:2;--i:12;rotate:-0deg;height:calc(2*var(--u));background:#000000"></div><div class="e rv" style="--x:76.8;--y:779.1;--w:1179.69;--h:2;--i:7;rotate:-0deg;height:calc(2*var(--u));background:#000000"></div><div class="e rv sh" style="--x:0;--y:1453.22;--w:1366;--h:724.61;--i:12;background:#fee763;border-radius:calc(0*var(--u))"></div><h2 class="e rv t" style="--x:76.8;--y:254.51;--w:476.82;--h:129.49;--i:5;--fs:63.21;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000">hi, <br>i’m Zhasmin</h2><p class="e rv t" style="--x:76.8;--y:401.01;--w:553.62;--h:128.27;--i:6;--fs:27.21;font-family:var(--bd);font-weight:400;line-height:1.19;letter-spacing:-0.009em;text-align:left;color:#000000">4th-year Digital Marketing student at TU Dublin. I build brands that look and sound like themselves, from the logo to the last Instagram story.</p><h2 class="e rv t" style="--x:76.8;--y:821.26;--w:476.82;--h:58.96;--i:8;--fs:49.88;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">brand identity</h2><h2 class="e rv t" style="--x:76.8;--y:962.38;--w:476.82;--h:58.96;--i:11;--fs:49.88;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">social media</h2><h2 class="e rv t" style="--x:76.8;--y:1103.34;--w:476.82;--h:58.96;--i:12;--fs:49.88;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">graphic design</h2><h2 class="e rv t" style="--x:76.8;--y:1244.29;--w:476.82;--h:58.96;--i:12;--fs:49.88;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">digital marketing</h2><p class="e rv t" style="--x:521.96;--y:821.26;--w:734.54;--h:64.27;--i:9;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.19;letter-spacing:-0.009em;text-align:left;color:#000000">logos, colour palettes and brand kits, like Meraki&#x27;s fingerprint logo.</p><p class="e rv t" style="--x:521.96;--y:962.38;--w:734.54;--h:64.27;--i:12;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.19;letter-spacing:-0.009em;text-align:left;color:#000000">feed plans, post styles, highlights and stories that people actually stop for.</p><p class="e rv t" style="--x:521.96;--y:1103.34;--w:734.54;--h:64.27;--i:12;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.19;letter-spacing:-0.009em;text-align:left;color:#000000">presentations, print and event material, down to the bingo cards.</p><p class="e rv t" style="--x:521.96;--y:1244.29;--w:734.54;--h:64.27;--i:12;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.19;letter-spacing:-0.009em;text-align:left;color:#000000">strategy behind the visuals: who it&#x27;s for, what it says and where it goes.</p><h2 class="e rv t" style="--x:76.8;--y:1536.73;--w:476.82;--h:58.96;--i:12;--fs:49.88;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">why the duck?</h2><div class="e rv dk" style="--x:-201.39;--y:1515.62;--w:584.97;--h:584.97;--i:12;rotate:-14.59deg"><img class="duck" src="img/duck-sq.png" alt="" style="left:0%;top:0%;width:100%;height:100%;scale:-1 1" loading="lazy"></div><h2 class="e rv t" style="--x:343.76;--y:1703.43;--w:607.17;--h:85.21;--i:12;--fs:71.21;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">kachka = duck.</h2><h2 class="e rv pill t" style="--x:489.36;--y:1824.64;--w:287.98;--h:85.21;--i:12;--fs:71.21;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#fee763;white-space:nowrap">kachka</h2><h2 class="e rv t" style="--x:343.76;--y:1823.64;--w:139.01;--h:85.21;--i:12;--fs:71.21;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">pro</h2><p class="e rv t" style="--x:91.1;--y:2018.3;--w:991.56;--h:60.35;--i:12;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.009em;text-align:left;color:#000000">In Ukrainian, a duck is a <span style="font-weight:400">kachka</span> (качка). And <span style="font-weight:400">prokachka</span> (прокачка) means levelling something up. So the duck is my promise: I&#x27;ll pro-kachka your marketing.</p><div class="e rv dk" style="--x:936.92;--y:1427.47;--w:584.97;--h:584.97;--i:12;rotate:-15.13deg"><img class="duck" src="img/duck-sq.png" alt="" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div><h2 class="e rv t" style="--x:50.3;--y:2288.76;--w:131.11;--h:103.65;--i:12;--fs:87.21;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">01</h2><h2 class="e rv t" style="--x:511.78;--y:2288.76;--w:131.11;--h:103.65;--i:12;--fs:87.21;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">02</h2><h2 class="e rv t" style="--x:967.17;--y:2289.49;--w:131.11;--h:103.65;--i:12;--fs:87.21;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">03</h2><p class="e rv t" style="--x:50.3;--y:2396.22;--w:358.76;--h:40.52;--i:12;--fs:33.88;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">start with the feeling.</p><p class="e rv t" style="--x:511.78;--y:2395.79;--w:294.12;--h:40.23;--i:12;--fs:33.87;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">keep it consistent.</p><p class="e rv t" style="--x:967.17;--y:2394.14;--w:185;--h:40.23;--i:12;--fs:33.87;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">keep it real.</p><p class="e rv t" style="--x:50.3;--y:2452.1;--w:375.28;--h:88.35;--i:12;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.009em;text-align:left;color:#000000">Before any colour or font, I ask how the brand should make people feel.</p><p class="e rv t" style="--x:511.78;--y:2451.38;--w:375.28;--h:88.35;--i:12;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.009em;text-align:left;color:#000000">One look across every post, slide and card, so people recognise it instantly.</p><p class="e rv t" style="--x:964.53;--y:2452.1;--w:375.28;--h:88.35;--i:12;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.009em;text-align:left;color:#000000">Real faces, real clients, real work. No stock photos pretending to be the brand.</p><p class="e rv t" style="--x:50.3;--y:2633.46;--w:358.76;--h:40.52;--i:12;--fs:33.88;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">right now.</p><p class="e rv t" style="--x:50.3;--y:2687.1;--w:608.54;--h:60.35;--i:12;--fs:27.21;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.009em;text-align:left;color:#000000">Final year at TU Dublin. Open to graduate roles and freelance.</p><div class="e rv g-c1 sh" style="--x:682;--y:2648.39;--w:284.25;--h:80.86;--i:12;background:transparent;border-radius:calc(54*var(--u));border:calc(3*var(--u)) solid #000000"></div><div class="e rv g-c2 sh" style="--x:1013.36;--y:2648.39;--w:284.25;--h:80.86;--i:12;background:#000000;border-radius:calc(54*var(--u));border:calc(3*var(--u)) solid #000000"></div><p class="e rv g-c1 t" style="--x:710.01;--y:2671.23;--w:228.23;--h:35.27;--i:12;--fs:30.2;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">download cv</p><p class="e rv g-c2 t" style="--x:1046.95;--y:2669.46;--w:140.11;--h:35.27;--i:12;--fs:30.2;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">let’s talk</p><div class="e bar sh" style="--x:0;--y:2858.39;--w:1366;--h:75.61;--i:12;background:#000000;border-radius:calc(0*var(--u))"></div><p class="e t" style="--x:45.73;--y:2882.96;--w:541.38;--h:24.73;--i:12;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">by zhasmin khok  |  pro-kachka your marketing</p><p class="e t" style="--x:1112.06;--y:2882.96;--w:227.75;--h:24.73;--i:12;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">2026 all rights reserved</p><span class="e rv g-c1 ar" style="--x:895;--y:2676;--w:26;--h:26;color:#000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg></span><span class="e rv g-c2 ar" style="--x:1222;--y:2676;--w:26;--h:26;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><a class="ov dlf ov-c1" href="files/zhasmin-khok-cv.pdf" target="_blank" rel="noopener" data-name="Zhasmin Khok CV.pdf" aria-label="Download CV" style="--x:682;--y:2648;--w:284;--h:80"></a><a class="ov ov-c2" href="#contact" aria-label="Let&#x27;s talk" style="--x:1013;--y:2648;--w:284;--h:80"></a></div></div></section></div><div class="flow"><div class="wrap">
+<div class="ahero">
+<div class="rv"><h1>hi,<br>i'm Zhasmin</h1><p>4th-year Digital Marketing student at TU Dublin. I build brands that look and sound like themselves, from the logo to the last Instagram story.</p></div>
+<img class="rv" style="--i:1" src="img/about-hero.jpg" alt="Zhasmin crouching at night in a fur jacket">
+</div>
+<div class="do">
+<div class="row rv"><h3>brand identity</h3><p>logos, colour palettes and brand kits, like Meraki's fingerprint logo.</p></div>
+<div class="row rv"><h3>social media</h3><p>feed plans, post styles, highlights and stories that people actually stop for.</p></div>
+<div class="row rv"><h3>graphic design</h3><p>presentations, print and event material, down to the bingo cards.</p></div>
+<div class="row rv"><h3>digital marketing</h3><p>strategy behind the visuals: who it's for, what it says and where it goes.</p></div>
+</div></div>
+<div class="why" id="why"><div class="wrap">
+<h2>why the duck?</h2>
+<div class="stage">
+<img class="duck d1" src="img/duck.png" alt="">
+<div class="mid"><p class="eq">kachka = duck.</p><p class="eq">pro<span class="pk">kachka</span></p></div>
+<div class="d2"><img class="duck" src="img/duck.png" alt=""></div>
+</div>
+<p class="ex">In Ukrainian, a duck is a <b>kachka</b> (качка). And <b>prokachka</b> (прокачка) means levelling something up. So the duck is my promise: I'll pro-kachka your marketing.</p>
+</div></div>
+<div class="wrap">
+<div class="how"><div class="g">
+<div class="rv"><div class="n">01</div><h3>start with the feeling.</h3><p>Before any colour or font, I ask how the brand should make people feel.</p></div>
+<div class="rv" style="--i:1"><div class="n">02</div><h3>keep it consistent.</h3><p>One look across every post, slide and card, so people recognise it instantly.</p></div>
+<div class="rv" style="--i:2"><div class="n">03</div><h3>keep it real.</h3><p>Real faces, real clients, real work. No stock photos pretending to be the brand.</p></div>
+</div></div>
+<div class="now rv">
+<div><h2>right now.</h2><p>Final year at TU Dublin. Open to graduate roles and freelance.</p></div>
+<div class="btns">
+<a class="btn dlf" href="files/zhasmin-khok-cv.pdf" data-name="Zhasmin Khok CV.pdf" target="_blank" rel="noopener">download cv <svg class="dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
+<a class="btn k" href="#contact">let's talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div></div>
+</div>
+</div></section>
+
+<!-- CONTACT -->
+<style>
+.contact{position:relative;overflow:hidden;min-height:calc(100svh - 64px - 66px);display:flex;align-items:center;padding:clamp(50px,8vw,100px) 0}
+.contact h1{font-size:clamp(36px,5.4vw,72px);max-width:15ch}
+.contact h1 em{font-style:normal;color:var(--gold)}
+.contact .lead{font-size:clamp(16px,1.6vw,20px);margin:16px 0 clamp(30px,5vw,60px)}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);position:relative;z-index:2}
+.box{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:clamp(120px,13vw,170px);padding:clamp(18px,2vw,26px);border:2px solid #000;border-radius:22px;text-decoration:none;background:#fff;color:#000;transition:background .25s,color .25s,transform .3s}
+.box:hover{background:#000;color:#fff;transform:translateY(-6px)}
+.box.k{background:#000;color:#fff}.box.k:hover{background:#fff;color:#000}
+.box h3{font-size:clamp(24px,2.6vw,34px);line-height:1}
+.box small{display:block;font:300 14px var(--b);margin-top:8px;overflow-wrap:anywhere}
+.box svg{width:clamp(26px,2.6vw,34px);height:auto;flex:none}
+.contact .duck{position:absolute;width:clamp(140px,20vw,300px);z-index:1}
+.contact .cl{left:-5%;bottom:-2%;width:clamp(120px,15vw,230px)}.contact .cr{right:-3%;top:4%}
+.contact .cl{scale:-1 1}.contact .cr img.duck{position:static;width:100%}
+@media(max-width:760px){.boxes{grid-template-columns:1fr}.contact{flex-direction:column;align-items:stretch;padding-top:24px;padding-bottom:150px}.contact .cl{left:-30px;bottom:-10px;width:150px;rotate:14deg}.contact .cr{position:relative;right:auto;top:auto;width:110px;align-self:flex-end;margin-right:16px}}
+</style>
+<section class="view" id="v-contact"><div class="canva"><section class="cs fit bot" id="s-PBBPF9zf7Z3869yh"><div class="st" style="--sh:971;background:#ffffff"><div class="in-st" style="--bh:741.92"><div class="e rv dk" style="--x:1032.74;--y:0.00;--w:511.77;--h:511.77;--i:4;rotate:11.82deg"><img class="duck" src="img/duck-sq.png" alt="" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div><div class="e rv dk" style="--x:-210.16;--y:230.15;--w:511.77;--h:511.77;--i:6;rotate:-14.59deg"><img class="duck" src="img/duck-sq.png" alt="" style="left:0%;top:0%;width:100%;height:100%;scale:-1 1" loading="lazy"></div><div class="e rv g-b1 sh" style="--x:80.28;--y:484.35;--w:365.46;--h:177.13;--i:8;background:transparent;border-radius:calc(54*var(--u));border:calc(3*var(--u)) solid #000000"></div><div class="e rv g-b2 sh" style="--x:506.3;--y:484.35;--w:365.46;--h:177.13;--i:9;background:#000000;border-radius:calc(54*var(--u));border:calc(3*var(--u)) solid #000000"></div><div class="e rv g-b3 sh" style="--x:932.76;--y:486.04;--w:365.46;--h:177.13;--i:10;background:transparent;border-radius:calc(54*var(--u));border:calc(3*var(--u)) solid #000000"></div><h2 class="e rv t" style="--x:126.4;--y:154.02;--w:623.58;--h:129.49;--i:5;--fs:63.21;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000">ready to <span style="color:#ffc109">pro-kachka</span> your marketing?</h2><p class="e rv t" style="--x:133.06;--y:285.51;--w:1023.95;--h:32.56;--i:7;--fs:27.21;font-family:var(--bd);font-weight:400;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">Open to placements, freelance and graduate roles in digital marketing and design.</p><p class="e rv g-b1 t" style="--x:117;--y:517.86;--w:180.14;--h:47.78;--i:11;--fs:40.54;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">linkedin</p><p class="e rv g-b2 t" style="--x:542.41;--y:517.86;--w:180.14;--h:47.78;--i:12;--fs:40.54;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">email</p><p class="e rv g-b3 t" style="--x:976.87;--y:517.86;--w:198.5;--h:81.78;--i:12;--fs:40.54;font-family:var(--hv);font-weight:900;line-height:0.86;letter-spacing:0em;text-align:left;color:#000000">download my cv</p><p class="e rv g-b2 t" style="--x:542.41;--y:565.64;--w:253.56;--h:25.62;--i:12;--fs:21.88;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">zhasminkhok@gmail.com</p><span class="e rv g-b1 ar" style="--x:390;--y:511.22;--w:34;--h:34;color:#000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="e rv g-b2 ar" style="--x:816;--y:511.22;--w:34;--h:34;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="e rv g-b3 ar" style="--x:1242;--y:512.22;--w:34;--h:34;color:#000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg></span><a class="ov ov-b1" href="https://www.linkedin.com/in/zhasminkhok" target="_blank" rel="noopener" aria-label="LinkedIn" style="--x:80;--y:484.22;--w:365;--h:177"></a><a class="ov ov-b2" href="mailto:zhasminkhok@gmail.com" aria-label="Email zhasminkhok@gmail.com" style="--x:506;--y:484.22;--w:365;--h:177"></a><a class="ov dlf ov-b3" href="files/zhasmin-khok-cv.pdf" target="_blank" rel="noopener" data-name="Zhasmin Khok CV.pdf" aria-label="Download my CV" style="--x:932;--y:485.22;--w:365;--h:177"></a></div><div class="ft-st"><div class="e bar sh" style="--x:0;--y:0.96;--w:1366;--h:75.61;--i:12;background:#000000;border-radius:calc(0*var(--u))"></div><p class="e t" style="--x:45.73;--y:25.54;--w:541.38;--h:24.73;--i:12;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">by zhasmin khok  |  pro-kachka your marketing</p><p class="e t" style="--x:1112.06;--y:25.54;--w:227.75;--h:24.73;--i:12;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">2026 all rights reserved</p></div></div></section></div><div class="flow"><div class="contact">
+<img class="duck cl" src="img/duck.png" alt="">
+<div class="duck cr" style="animation-delay:-.8s"><img class="duck" src="img/duck.png" alt="" style="animation:none"></div>
+<div class="wrap" style="width:100%">
+<h1 class="rv">ready to <em>pro&#8209;kachka</em> your marketing?</h1>
+<p class="lead rv">Open to placements, freelance and graduate roles in digital marketing and design.</p>
+<div class="boxes">
+<a class="box rv" href="https://www.linkedin.com/in/zhasminkhok" target="_blank" rel="noopener"><div><h3>linkedin</h3><small>linkedin.com/in/zhasminkhok</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+<a class="box k rv" style="--i:1" href="mailto:zhasminkhok@gmail.com"><div><h3>email</h3><small>zhasminkhok@gmail.com</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+<a class="box dlf rv" style="--i:2" href="files/zhasmin-khok-cv.pdf" data-name="Zhasmin Khok CV.pdf" target="_blank" rel="noopener"><div><h3>download<br>my cv</h3><small>PDF</small></div><svg class="dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
+</div></div></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>by zhasmin khok&nbsp; | &nbsp;pro-kachka your marketing</span><span>2026 all rights reserved</span></div></footer>
+
+<script>
+{
+const covers=["about","services","prices","colour","reviews","vouchers","events","book"];
+document.getElementById('covers').innerHTML=covers.map((c,i)=>`<img src="img/hl-${c}.jpg" alt="${c} highlight cover" style="--i:${i}">`).join('');
+
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:0.01});
+const watch=()=>document.querySelectorAll('.view.on .rv:not(.in), .view.on #covers:not(.in), .view.on #covers-c:not(.in), .view.on #why:not(.in)').forEach(el=>io.observe(el));
+
+const routes={home:'home',projects:'home',meraki:'meraki','maria-dwyer':'maria-dwyer',about:'about',contact:'contact'};
+function show(){
+  const h=location.hash.slice(1)||'home';
+  const v=routes[h]||'home';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('.nav ul a').forEach(a=>{if(a.dataset.r==='home'&&h==='projects')a.setAttribute('aria-current','page');else if(a.dataset.r===v&&v!=='home')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h==='projects'){requestAnimationFrame(()=>{const a=document.getElementById('projects'),b=document.getElementById('projects-m');(a&&a.offsetParent?a:b).scrollIntoView()})}else window.scrollTo(0,0);
+  document.title=({home:'Zhasmin Khok portfolio',meraki:'Meraki · Zhasmin Khok','maria-dwyer':'Maria Dwyer · Zhasmin Khok',about:'About · Zhasmin Khok',contact:'Contact · Zhasmin Khok'})[v];
+  watch();
+}
+addEventListener('hashchange',show);show();
+
+let dlns;
+if(window.claude&&claude.use){claude.use('downloads').then(d=>{dlns=d}).catch(()=>{})}
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('a.dl,a.dlf');if(!a||!dlns)return;
+  e.preventDefault();
+  try{const r=await fetch(a.getAttribute('href'));const b=await r.blob();await dlns.save({filename:a.dataset.name,data:b})}
+  catch(err){if(!err||!['declined','rate_limited'].includes(err.code))window.open(a.href,'_blank')}
+});
+}
+</script>
+</body>
+</html>
