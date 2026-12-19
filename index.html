@@ -8,7 +8,7 @@
 <link rel="icon" href="img/duck.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Inter:wght@200;300;400;600&family=Poppins:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Inter:wght@200;300;400;600&family=Poppins:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#000;--soft:#555;--yellow:#fee763;--gold:#ffc109;--navy:#021647;--azure:#0cb8cf;--ivory:#f7f2e8;--line:#000;--h:'Inter Tight','Arial Black',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;--w:1240px}
 *{box-sizing:border-box;min-width:0}
@@ -25,6 +25,177 @@ a{color:inherit}img{display:block;max-width:100%}
 .view{display:none}.view.on{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<style>/* case study pages (Kachka-style) */
+.cx{--k:#000;--y:var(--yellow);--hb:#173F36;--ht:#F7F2E8;--ac:#C7A76B;--ac2:#832A1A;--iv:#F7F2E8;--sd:#DCD4C3;--dk:#2D3028;--disp:"Cormorant Garamond",serif;--dispw:500;color:#000;font-family:var(--b)}
+.cx.mer{--hb:#041648;--ht:#fff;--ac:#0CB8D0;--ac2:#F62C04;--iv:#EEF9FB;--sd:#E5DCEF;--dk:#4E0F77;--disp:Poppins,sans-serif;--dispw:700}
+.cx .cxi{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.cx h1,.cx h2,.cx h3{margin:0;line-height:1.02;letter-spacing:-.035em;font-family:var(--h);font-weight:900}
+.cx p{line-height:1.55}
+.cx img{max-width:100%}
+/* hero */
+.cx-hero{background:var(--hb);color:var(--ht);overflow:hidden}
+.cx-hero .cxi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding-top:40px;padding-bottom:40px}
+.cx-crumb{font-size:14px;margin-bottom:28px;opacity:.8}
+.cx-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid}
+.cx .cx-name{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(56px,8vw,112px);line-height:.95;letter-spacing:-.01em;margin:0}
+.mer .cx-name{letter-spacing:-.045em}.mer .cx-name b{color:var(--ac)}
+.cx-tag{letter-spacing:.3em;font-size:13px;font-weight:600;color:var(--ac);margin:18px 0 0}
+.cx-hero h1{font-family:var(--disp);font-style:italic;font-weight:500;font-size:clamp(28px,3.4vw,44px);letter-spacing:0;margin-top:30px}
+.mer .cx-hero h1{font-style:normal;font-weight:700;letter-spacing:-.03em}
+.mer .cx-hero h1 b{color:var(--ac)}
+.cx-sub{font-size:17px;max-width:44ch;margin:18px 0 0;opacity:.85}
+.cx-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.cx-meta span{border:1.5px solid var(--ac);color:var(--ac);border-radius:999px;padding:6px 14px;font-size:14px}
+.cx-hero figure{margin:0;justify-self:center;width:min(100%,360px);height:min(560px,70vh);overflow:hidden;border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.cx-hero figure img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cx-hero figure.fl{animation:cxfloat 5s ease-in-out infinite}
+@keyframes cxfloat{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.cx-stack{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:4/4.6}
+.cx-stack img{position:absolute;width:72%;border-radius:14px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.cx-stack img:nth-child(1){left:0;top:8%;transform:rotate(-8deg)}
+.cx-stack img:nth-child(2){left:28%;top:0;transform:rotate(6deg)}
+.cx-stack img:nth-child(3){left:14%;top:14%;transform:rotate(-1deg)}
+.cx-stack:hover img:nth-child(1){transform:rotate(-14deg) translate(-24px,10px)}
+.cx-stack:hover img:nth-child(2){transform:rotate(12deg) translate(24px,-6px)}
+.cx-stack:hover img:nth-child(3){transform:translateY(-10px)}
+@media(max-width:820px){.cx-hero .cxi{grid-template-columns:1fr;min-height:0}.cx-hero figure{height:min(480px,80vh)}}
+/* overview */
+.cx-ov{padding:100px 0}
+.cx-ov .cxi{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.cx-ov h2{font-size:clamp(36px,4.5vw,60px);margin:0 0 22px}
+.cx-ov h2+p{margin-top:0}
+.cx-ov h2.two{margin-top:40px}
+.cx-ov p{font-size:18px;max-width:58ch;margin:0 0 14px}
+.cx-role{border:2px solid #000;border-radius:18px;padding:26px;background:var(--y);align-self:start;box-shadow:8px 8px 0 #000}
+.cx-role h3{font-size:16px;letter-spacing:0;margin:18px 0 8px;font-family:var(--b);font-weight:600}
+.cx-role h3:first-child{margin-top:0}
+.cx-tags{display:flex;flex-wrap:wrap;gap:6px}
+.cx-tags span{background:#fff;border:1.5px solid #000;border-radius:999px;padding:5px 12px;font-size:14px}
+.cx-tags.k span{background:#000;color:var(--y)}
+.cx-feel{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cx-feel span{font-family:var(--disp);font-weight:var(--dispw);font-size:24px;border-bottom:2px solid var(--ac);padding:0 4px 2px}
+.mer .cx-feel span{font-size:20px;letter-spacing:-.02em}
+@media(max-width:820px){.cx-ov .cxi{grid-template-columns:1fr}.cx-ov{padding:64px 0}}
+/* sections */
+.cx-sec{padding:100px 0;border-top:2px solid #000}
+.cx-sec.g{background:var(--hb);color:var(--ht);border-color:var(--hb)}
+.cx-sec.iv{background:var(--iv)}
+.cx-sec.sd{background:var(--sd)}
+.cx-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:36px}
+.cx-bar{display:inline-block;background:#000;color:#fff;font:900 22px var(--h);border-radius:10px;padding:4px 14px;margin-bottom:14px}
+.cx-sec.g .cx-bar{background:var(--ac);color:var(--hb)}
+.cx-hd h2{font-size:clamp(38px,5vw,68px)}
+.cx-hd p{font-size:17px;margin:0;max-width:56ch}
+@media(max-width:820px){.cx-hd{grid-template-columns:1fr}.cx-sec{padding:64px 0}}
+/* palette + type */
+.cx-pal{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:10px}
+.cx-pal div{border:2px solid #000;border-radius:12px;overflow:hidden;background:#fff;transition:transform .3s}
+.cx-pal div:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.cx-pal i{display:block;height:0;padding-bottom:40%;transition:padding 1s cubic-bezier(.2,.8,.2,1)}
+.cx-pal.in i{padding-bottom:100%}
+.cx-pal div:nth-child(2) i{transition-delay:.1s}.cx-pal div:nth-child(3) i{transition-delay:.2s}.cx-pal div:nth-child(4) i{transition-delay:.3s}.cx-pal div:nth-child(5) i{transition-delay:.4s}.cx-pal div:nth-child(6) i{transition-delay:.5s}
+.cx-pal span{display:block;padding:10px 12px;font-size:14px;line-height:1.4}
+.cx-pal b{display:block;font-weight:600}
+.cx-type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.cx-type>div{background:#fff;border:2px solid #000;border-radius:14px;padding:22px}
+.cx-type .cg{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4vw,52px);line-height:1.05;color:#173F36}
+.cx-type .mr{font-family:Manrope,sans-serif;letter-spacing:.25em;font-size:14px;font-weight:700;color:#832A1A}
+.cx-type .mr2{font-family:Manrope,sans-serif;font-size:18px;margin-top:10px;color:#2D3028}
+.cx-type .pp{font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.03em;color:#041648}
+.cx-type .pp b{color:#0CB8D0}
+.cx-type .pi{font-size:18px;margin-top:10px;color:#041648}
+.cx-type small{display:block;margin-top:12px;font-size:13px;opacity:.7}
+.cx-kit img{width:100%;display:block;border-radius:14px;border:2px solid #000;margin-top:12px}
+.cx-logo{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:12px;margin-top:12px}
+.cx-logo .lg{background:var(--ac);border:2px solid #000;border-radius:14px;display:grid;place-items:center;padding:30px;aspect-ratio:1}
+.cx-logo .lg img{width:70%;animation:cxspin 14s linear infinite}
+@keyframes cxspin{to{transform:rotate(360deg)}}
+.cx-logo .tx{background:#4E0F77;color:#fff;border:2px solid #000;border-radius:14px;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
+.cx-logo .tx h3{font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(30px,4vw,54px);letter-spacing:-.03em}
+.cx-logo .tx h3 b{color:var(--ac)}
+.cx-logo .tx p{font-size:17px;max-width:46ch;margin:16px 0 0;opacity:.9}
+@media(max-width:820px){.cx-pal{grid-template-columns:repeat(3,minmax(0,1fr))}.cx-type,.cx-logo{grid-template-columns:1fr}}
+/* phone feed */
+.cx-fp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cx-phone{border:10px solid #1f1f1f;border-radius:36px;overflow:hidden;max-width:360px;width:100%;margin:0 auto;height:640px;position:relative;background:#fff}
+.cx-phone img{width:100%;display:block;animation:cxscroll 22s ease-in-out infinite alternate}
+@keyframes cxscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 620px))}}
+.cx-phone:hover img{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.cx-phone{overflow-y:auto}}
+.cx-pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cx-pl li{border:1.5px solid var(--ac);border-radius:12px;padding:12px 14px;font-size:15px;transition:background .3s,color .3s}
+.cx-pl li:hover{background:var(--ac);color:var(--hb)}
+.cx-pl li:hover small{color:var(--hb)}
+.cx-pl small{display:block;color:var(--ac);font-weight:600;letter-spacing:.15em;font-size:11px;margin-bottom:4px}
+.cx-wide img{width:100%;display:block;border-radius:14px;margin-top:24px;background:#fff}
+@media(max-width:820px){.cx-fp{grid-template-columns:1fr}.cx-pl{grid-template-columns:1fr}.cx-phone{height:560px}}
+/* rail */
+.cx-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.cx-top h2{font-size:clamp(38px,5vw,68px)}
+.cx-top p{font-size:17px;margin:10px 0 0;max-width:56ch}
+.cx-ctl{display:flex;gap:8px}
+.cx-ctl button{width:48px;height:48px;border-radius:50%;border:2px solid #000;background:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.cx-ctl button:hover{background:#000;color:#fff}
+.cx-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(16px,4vw,48px) 16px;scrollbar-width:thin;max-width:1336px;margin:0 auto}
+.cx-rail figure{flex:none;width:clamp(200px,22vw,270px);margin:0;scroll-snap-align:start}
+.cx-rail img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:6px solid #1f1f1f;display:block;transition:transform .35s}
+.cx-rail.sq figure{width:clamp(230px,26vw,320px)}
+.cx-rail.sq img{aspect-ratio:4/5;border-width:0;border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.cx-rail figure:hover img{transform:translateY(-8px) rotate(-1deg)}
+.cx-rail figcaption{font-size:13px;font-weight:600;margin-top:8px;text-align:center}
+/* cards */
+.cx-svc{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px}
+.cx-card{background:var(--iv);border:2px solid #000;border-radius:16px;padding:20px;display:flex;flex-direction:column;transition:transform .3s,background .3s,box-shadow .3s}
+.cx-card:hover{transform:translate(-4px,-6px);background:#fff;box-shadow:6px 8px 0 #000}
+.cx-card small{color:var(--ac2);font-weight:600;letter-spacing:.15em;font-size:11px}
+.cx-card h3{font-family:var(--disp);font-weight:var(--dispw);font-size:28px;letter-spacing:0;color:var(--hb);margin:10px 0 8px;line-height:1.05}
+.mer .cx-card h3{font-size:22px;letter-spacing:-.02em}
+.cx-card p{font-size:14px;margin:0 0 16px;flex:1}
+.cx-card .pr{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ac);padding-top:10px;font-size:13px}
+.cx-card .pr b{font-family:var(--disp);font-size:30px;color:var(--hb);font-weight:var(--dispw)}
+.cx-card .ph{margin:-20px -20px 16px;aspect-ratio:4/3;overflow:hidden;border-radius:14px 14px 0 0;border-bottom:2px solid #000}
+.cx-card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cx-card:hover .ph img{transform:scale(1.06)}
+@media(max-width:1000px){.cx-svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cx-svc{grid-template-columns:1fr}}
+/* quotes */
+.cx-rq{position:relative;min-height:240px}.mer .cx-rq{min-height:120px}
+.cx-q{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.cx-q.on{opacity:1;transform:none}
+.cx-q p{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(26px,3.2vw,42px);line-height:1.2;margin:0;max-width:30ch}
+.mer .cx-q p{letter-spacing:-.025em;line-height:1.1}
+.cx-q span{display:block;margin-top:18px;color:var(--ac);letter-spacing:.25em;font-weight:600;font-size:13px}
+.cx-dots{display:flex;gap:8px;margin-top:20px}
+.cx-dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.cx-dots button::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--ac)}
+.cx-dots button[aria-current=true]::after{background:var(--ac)}
+.cx-dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:50px}
+.cx-dd h3{font:600 16px var(--b);letter-spacing:.2em;color:var(--ac);margin-bottom:12px}
+.cx-dd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cx-dd li{border-bottom:1px solid #ffffff2a;padding:8px 0;display:flex;gap:10px}
+.cx-dd li i{color:var(--ac);font-style:normal;font-weight:600}
+@media(max-width:700px){.cx-dd{grid-template-columns:1fr}.cx-rq{min-height:320px}}
+/* event */
+.cx-ev{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cx-ev img{width:100%;border-radius:18px;display:block;transform:rotate(-1.5deg);box-shadow:10px 10px 0 var(--ac)}
+.cx-ev p{font-size:18px}
+.cx-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.cx-facts div{border:1.5px solid var(--ac);border-radius:14px;padding:14px 16px;transition:transform .3s,background .3s,color .3s}
+.cx-facts div:hover{transform:translateY(-4px) rotate(-1deg);background:var(--ac);color:var(--hb)}
+.cx-facts b{display:block;font:700 30px/1 Poppins,sans-serif;color:var(--ac);letter-spacing:-.03em}
+.cx-facts div:hover b{color:var(--hb)}
+@media(max-width:820px){.cx-ev{grid-template-columns:1fr}}
+/* next + foot */
+.cx .dl-sec{border-top:2px solid #000}
+.cx-next{display:block;background:#000;color:#fff;text-decoration:none;padding:70px 0}
+.cx-next small{font-size:14px;opacity:.7}
+.cx-next .big{color:var(--yellow);font:900 clamp(46px,9vw,140px)/1 var(--h);letter-spacing:-.04em;display:flex;align-items:center;gap:20px}
+.cx-next .big svg{width:.6em;height:.6em;transition:transform .3s}
+.cx-next:hover .big svg{transform:translateX(16px)}
+.cx-foot{background:#000;color:#fff;font-size:14px;border-top:1px solid #333}
+.cx-foot .cxi{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+@media(max-width:699px){.cx-foot{display:none}}
 </style>
 </head>
 <body>
@@ -229,35 +400,104 @@ a{color:inherit}img{display:block;max-width:100%}
 @media(max-width:760px){.band{grid-template-columns:1fr 1fr}.band .az{display:none}.mgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.band{grid-template-columns:1fr}}
 </style>
-<section class="view" id="v-meraki"><div class="canva"><section class="cs fit bb" id="s-PB84B0sFWMnKSQ4H"><div class="st" style="--sh:772;--bh:461.66;background:#ffffff"><div class="in-st"><h2 class="e rv t" style="--x:415.26;--y:0.00;--w:535.47;--h:86.98;--i:1;--fs:72.54;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">MERAKI</h2><p class="e rv t" style="--x:-0;--y:71.57;--w:1366;--h:35.13;--i:0;--fs:29.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">marketing agency</p><p class="e rv t" style="--x:40.64;--y:308.70;--w:277.98;--h:81.24;--i:0;--fs:22;font-family:var(--bd);font-weight:300;line-height:0.87;letter-spacing:-0.067em;text-align:left;color:#000000">visual identity<br>logo design<br>colour palette</p><h2 class="e rv t" style="--x:40.64;--y:242.74;--w:331.78;--h:65.96;--i:1;--fs:46;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">main work:</h2><h2 class="e rv t" style="--x:531.19;--y:242.74;--w:331.78;--h:65.96;--i:2;--fs:46;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">secondary:</h2><p class="e rv t" style="--x:531.19;--y:308.70;--w:277.98;--h:56.96;--i:3;--fs:22;font-family:var(--bd);font-weight:300;line-height:0.88;letter-spacing:-0.067em;text-align:left;color:#000000">instagram<br>graphic design</p><h2 class="e rv t" style="--x:1021.74;--y:242.74;--w:331.78;--h:65.96;--i:4;--fs:46;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">bits:</h2><p class="e rv t" style="--x:1021.74;--y:308.70;--w:277.98;--h:152.96;--i:5;--fs:22;font-family:var(--bd);font-weight:300;line-height:0.88;letter-spacing:-0.067em;text-align:left;color:#000000">recommendations<br>tools to upgrade<br>strategy<br>event design<br>print (bingo cards)<br>presentation design</p></div></div></section><section class="cs" id="s-PBfbTJxJRfP98KNM"><div class="st" style="--sh:768;background:#ffffff"><div class="in-st"><div class="e ph rv" style="--x:0;--y:0;--w:465;--h:768;--i:0"><img src="img/meraki-panel.jpg" alt="Meraki logo on the agency's azure colour" style="left:0;top:0;width:100%;height:100%"></div><div class="e rv sh" style="--x:901.15;--y:0;--w:464.85;--h:768;--i:3;background:#021647;border-radius:calc(0*var(--u))"></div><div class="e rv ph" style="--x:913.07;--y:70.21;--w:438.24;--h:198.28;--i:4"><img src="img/mixer-group.jpg" alt="The Meraki team with first-year students at the First Year Mixer" style="left:-10.34%;top:-41.23%;width:115.53%;height:143.68%" loading="lazy"></div><p class="e rv t" style="--x:483.95;--y:41.98;--w:331.78;--h:57.4;--i:2;--fs:40;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the project.</p><p class="e rv t" style="--x:483.95;--y:345.72;--w:331.78;--h:57.4;--i:2;--fs:40;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">my role.</p><p class="e rv t" style="--x:483.95;--y:102.27;--w:364.83;--h:193.2;--i:1;--fs:18;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000">A student-led digital marketing agency set up by 13 final-year Digital Marketing students at TU Dublin Blanchardstown. Meraki is Greek for doing something with soul.</p><p class="e rv t" style="--x:483.95;--y:406.12;--w:389.87;--h:325.2;--i:1;--fs:18;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000">Brand Team, with Yuliia Mishakina. We designed how Meraki looks and feels: the fingerprint logo (no two of us think or create the same way), the colour palette built to sit alongside TU Dublin&#x27;s brand, and the look of our Instagram posts. I then carried the brand into our First Year Mixer, designing the event presentation and the bingo cards.</p><p class="e rv t" style="--x:913.07;--y:295.47;--w:356.98;--h:57.4;--i:1;--fs:40;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#0cb8cf;white-space:nowrap">first year mixer.</p><p class="e rv t" style="--x:913.07;--y:369.66;--w:398.16;--h:193.2;--i:3;--fs:18;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff">On 4 November we hosted the first-year Digital Marketing students: cake baked by our team, bingo with prizes, a live poll on favourite modules and a mini open day showing our work.</p></div></div></section><section class="cs fit bot" id="s-PBx8jN79QdZVTXwv"><div class="st" style="--sh:1390;--bh:1060.53;background:#ffffff"><div class="in-st"><div class="e rv g-gf ph" style="--x:416.45;--y:790.70;--w:290.49;--h:241.1;--i:0"><img src="img/folder.png" alt="" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div><div class="e rv ph" style="--x:367.97;--y:104.39;--w:303.36;--h:379.2;--i:2"><img src="img/made-bingo.jpg" alt="A marked First Year Bingo card in a student&#x27;s hand" style="left:-0%;top:-21.09%;width:100%;height:142.18%" loading="lazy"></div><div class="e rv ph" style="--x:39.89;--y:104.39;--w:303.36;--h:379.2;--i:1"><img src="img/made-presentation.jpg" alt="First Year Mixer title slide on a classroom screen" style="left:-0%;top:-21.09%;width:100%;height:142.18%" loading="lazy"></div><div class="e rv ph" style="--x:696.33;--y:101.96;--w:303.36;--h:379.2;--i:3"><img src="img/made-openday.jpg" alt="Students at a table with a laptop showing our best work" style="left:-4.05%;top:-0%;width:222.16%;height:100%" loading="lazy"></div><div class="e rv ph" style="--x:1024.69;--y:104.39;--w:301.42;--h:376.77;--i:4"><img src="img/made-food.jpg" alt="A table of homemade cakes" style="left:-54.4%;top:0%;width:222.16%;height:100%" loading="lazy"></div><h2 class="e rv g-gf t" style="--x:745.54;--y:832.42;--w:204.01;--h:161.67;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:0.88;letter-spacing:0em;text-align:left;color:#000000">more <br>in <br>detail</h2><p class="e rv t" style="--x:514.84;--y:1035.80;--w:93.71;--h:24.73;--i:0;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">download</p><p class="e rv t" style="--x:23.14;--y:0.00;--w:331.78;--h:57.4;--i:0;--fs:40;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">what I made.</p><p class="e rv t" style="--x:64.57;--y:494.96;--w:248.91;--h:44.19;--i:0;--fs:17;font-family:var(--bd);font-weight:200;line-height:0.91;letter-spacing:0em;text-align:center;color:#000000">Event presentation in the Meraki brand.</p><p class="e rv t" style="--x:395.2;--y:494.96;--w:248.91;--h:44.19;--i:1;--fs:17;font-family:var(--bd);font-weight:200;line-height:0.91;letter-spacing:0em;text-align:center;color:#000000">Custom bingo cards, played on the day.</p><p class="e rv t" style="--x:726.1;--y:494.96;--w:248.91;--h:44.19;--i:2;--fs:17;font-family:var(--bd);font-weight:200;line-height:0.91;letter-spacing:0em;text-align:center;color:#000000">First year mixer: showing first years our work.</p><p class="e rv t" style="--x:1050.95;--y:494.96;--w:248.91;--h:44.19;--i:3;--fs:17;font-family:var(--bd);font-weight:200;line-height:0.91;letter-spacing:0em;text-align:center;color:#000000">Food organising for first year mixer</p><a class="ov dlf ov-gf" href="files/meraki-project-files.zip" target="_blank" rel="noopener" data-name="Meraki project files.zip" aria-label="Download Meraki project files" style="--x:410;--y:785.36;--w:560;--h:260"></a></div><div class="ft-st"><div class="e bar sh" style="--x:0;--y:0.39;--w:1366;--h:75.61;--i:0;background:#000000;border-radius:calc(0*var(--u))"></div><p class="e t" style="--x:1112.06;--y:28.96;--w:227.75;--h:24.73;--i:2;--fs:15;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">2026 all rights reserved</p><p class="e t" style="--x:31.89;--y:29.83;--w:541.38;--h:24.73;--i:1;--fs:15;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">by zhasmin khok  |  pro-kachka your marketing</p></div></div></section></div><div class="flow">
-<div class="phead"><div class="wrap">
-<h1 class="rv">MERAKI</h1><p class="sub rv">marketing agency</p>
-<div class="cols">
-<div class="rv"><h2>main work:</h2><ul><li>visual identity</li><li>logo design</li><li>colour palette</li></ul></div>
-<div class="rv" style="--i:1"><h2>secondary:</h2><ul><li>instagram</li><li>graphic design</li></ul></div>
-<div class="rv" style="--i:2"><h2>bits:</h2><ul><li>recommendations</li><li>tools to upgrade</li><li>strategy</li><li>event design</li><li>print (bingo cards)</li><li>presentation design</li></ul></div>
-</div></div></div>
-<div class="band">
-<div class="az rv"><img src="img/meraki-panel.jpg" alt="Meraki logo on the agency's azure brand colour"></div>
-<div class="mid rv" style="--i:1">
-<h2>the project.</h2><p>A student-led digital marketing agency set up by 13 final-year Digital Marketing students at TU Dublin Blanchardstown. Meraki is Greek for doing something with soul.</p>
-<h2>my role.</h2><p>Brand Team, with Yuliia Mishakina. We designed how Meraki looks and feels: the fingerprint logo (no two of us think or create the same way), the colour palette built to sit alongside TU Dublin's brand, and the look of our Instagram posts. I then carried the brand into our First Year Mixer, designing the event presentation and the bingo cards.</p>
+<section class="view" id="v-meraki"><div class="cx mer">
+
+<section class="cx-hero"><div class="cxi">
+<div>
+<div class="cx-crumb rv"><a href="#projects">projects</a> / 01</div>
+<p class="cx-name rv" style="--i:1">meraki<b>.</b></p>
+<p class="cx-tag rv" style="--i:2">STUDENT-LED DIGITAL MARKETING AGENCY</p>
+<h1 class="rv" style="--i:3">Doing something <b>with soul.</b></h1>
+<p class="cx-sub rv" style="--i:4">The visual identity for an agency run by 13 final-year Digital Marketing students at TU Dublin Blanchardstown: logo, colour palette, Instagram look, and the First Year Mixer.</p>
+<div class="cx-meta rv" style="--i:5"><span>visual identity</span><span>logo design</span><span>colour palette</span><span>instagram</span><span>event design</span></div>
 </div>
-<div class="nv rv" style="--i:2"><img src="img/mixer-group.jpg" alt="The Meraki team and first-year students at the First Year Mixer">
-<h2>first year mixer.</h2><p>On 4 November we hosted the first-year Digital Marketing students: cake baked by our team, bingo with prizes, a live poll on favourite modules and a mini open day showing our work.</p></div>
+<div class="cx-stack rv" style="--i:2"><img src="img/mr/car3.jpg" alt="Carousel slide: we put our heart back into marketing"><img src="img/mr/car6.jpg" alt="Carousel slide: real work, not practice work"><img src="img/mr/car1.jpg" alt="Carousel slide: meet meraki, the student-led digital marketing agency"></div>
+</div></section>
+
+<section class="cx-ov"><div class="cxi">
+<div>
+<h2 class="rv">the project.</h2>
+<p class="rv">A student-led digital marketing agency set up by 13 final-year Digital Marketing students at TU Dublin Blanchardstown. Meraki is Greek for doing something with soul, creativity or love.</p>
+<h2 class="two rv">my role.</h2>
+<p class="rv">Brand Team, with Yuliia Mishakina. We designed how Meraki looks and feels: the fingerprint logo (no two of us think or create the same way), the colour palette built to sit alongside TU Dublin's brand, and the look of our Instagram posts. I then carried the brand into our First Year Mixer, designing the event presentation and the bingo cards.</p>
+<div class="cx-feel rv"><span>soul.</span><span>creativity.</span><span>love.</span><span>real work.</span></div>
 </div>
-<div class="made"><div class="wrap">
-<h2 class="rv">what I made.</h2>
-<div class="mgrid">
-<figure class="rv"><div class="ph"><img src="img/made-presentation.jpg" alt="First Year Mixer title slide on a classroom screen"></div><figcaption>Event presentation in the Meraki brand.</figcaption></figure>
-<figure class="rv" style="--i:1"><div class="ph"><img src="img/made-bingo.jpg" alt="A marked First Year Bingo card in a student's hand"></div><figcaption>Custom bingo cards, played on the day.</figcaption></figure>
-<figure class="rv" style="--i:2"><div class="ph"><img src="img/made-openday.jpg" alt="Students at a table with a laptop showing our best work"></div><figcaption>First year mixer: showing first years our work.</figcaption></figure>
-<figure class="rv" style="--i:3"><div class="ph"><img src="img/made-food.jpg" alt="A table of homemade cakes and croissants"></div><figcaption>Food organising for first year mixer.</figcaption></figure>
-</div></div></div>
+<aside class="cx-role rv" style="--i:2">
+<h3>main work</h3><div class="cx-tags k"><span>visual identity</span><span>logo design</span><span>colour palette</span></div>
+<h3>secondary</h3><div class="cx-tags"><span>instagram</span><span>graphic design</span></div>
+<h3>bits</h3><div class="cx-tags"><span>recommendations</span><span>tools to upgrade</span><span>strategy</span><span>event design</span><span>print (bingo cards)</span><span>presentation design</span></div>
+</aside>
+</div></section>
+
+<section class="cx-sec iv"><div class="cxi">
+<div class="cx-hd"><div class="rv"><span class="cx-bar">01</span><h2>the brand</h2></div><p class="rv" style="--i:1">Deep navy carries everything, azure does the talking, purple adds depth and a small red dot gives every post a spark. Bold rounded type, lowercase, always ending on a full stop.</p></div>
+<div class="cx-pal rv" style="--n:5">
+<div><i style="background:#041648"></i><span><b>Navy</b>#041648 · main</span></div>
+<div><i style="background:#0CB8D0"></i><span><b>Azure</b>#0CB8D0 · highlight</span></div>
+<div><i style="background:#4E0F77"></i><span><b>Purple</b>#4E0F77 · depth</span></div>
+<div><i style="background:#F62C04"></i><span><b>Signal red</b>#F62C04 · the dot</span></div>
+<div><i style="background:#FFFFFF"></i><span><b>White</b>#FFFFFF · text</span></div>
+</div>
+<div class="cx-type"><div class="rv"><div class="pp">real work.<br><b>not practice work.</b></div><small>Bold rounded sans · headlines, lowercase</small></div><div class="rv" style="--i:1"><div class="pp" style="font-size:clamp(26px,3vw,36px)">we put our heart back into marketing.</div><div class="pi">Short, warm lines. If it doesn't sound like us, it doesn't go out.</div><small>Voice · friendly, direct, student-made</small></div></div>
+<div class="cx-logo"><div class="lg rv"><img src="img/mr/fingerprint.png" alt="The Meraki fingerprint logo mark"></div><div class="tx rv" style="--i:1"><h3>a logo like a <b>fingerprint.</b></h3><p>No two of us think, work or create the same way. So our logo is as individual as we are: a fingerprint swirl that sits next to TU Dublin's brand without copying it.</p></div></div>
+</div></section>
+
+<section class="cx-sec g" style="padding-bottom:80px"><div class="cxi cx-top"><div class="rv"><span class="cx-bar">02</span><h2>meet meraki carousel</h2><p>The launch post. Six slides that take someone from the name to following along, all in the new brand.</p></div><div class="cx-ctl rv"><button data-dir="-1" aria-label="Previous slides">←</button><button data-dir="1" aria-label="Next slides">→</button></div></div>
+<div class="cx-rail sq" tabindex="0" aria-label="Meet Meraki carousel slides">
+<figure><img src="img/mr/car1.jpg" alt="Slide 1: meet meraki"><figcaption>1 · meet meraki</figcaption></figure>
+<figure><img src="img/mr/car2.jpg" alt="Slide 2: the name, meraki, Greek"><figcaption>2 · the name</figcaption></figure>
+<figure><img src="img/mr/car3.jpg" alt="Slide 3: we put our heart back into marketing"><figcaption>3 · why it fits</figcaption></figure>
+<figure><img src="img/mr/car4.jpg" alt="Slide 4: a logo like a fingerprint"><figcaption>4 · the logo</figcaption></figure>
+<figure><img src="img/mr/car5.jpg" alt="Slide 5: 13 students, 5 teams"><figcaption>5 · who we are</figcaption></figure>
+<figure><img src="img/mr/car6.jpg" alt="Slide 6: real work, not practice work"><figcaption>6 · follow along</figcaption></figure>
+</div>
+<div class="cxi"><div class="cx-fp" style="margin-top:56px;align-items:center">
+<div class="rv"><h3 style="font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em">the feed.</h3><p style="font-size:17px;max-width:40ch">One template, many posts: navy or purple base, azure circles, the red dot and a big lowercase headline. Exam season, student support, moving to Dublin, meet the team, our work.</p></div>
+<div class="cx-wide rv" style="--i:1"><img src="img/mr/posts.jpg" alt="Six Meraki Instagram posts in the brand style" style="margin-top:0"></div>
+</div></div>
+</section>
+
+<section class="cx-sec"><div class="cxi">
+<div class="cx-hd"><div class="rv"><span class="cx-bar">03</span><h2>first year mixer</h2></div><p class="rv" style="--i:1">The brand's first time off the screen. On 4 November we hosted the first-year Digital Marketing students.</p></div>
+<div class="cx-ev">
+<div class="rv"><img src="img/mixer-group.jpg" alt="The Meraki team and first-year students at the First Year Mixer"></div>
+<div class="rv" style="--i:1"><p>Cake baked by our team, bingo with prizes, a live poll on favourite modules and a mini open day showing our work. I designed the event presentation and the bingo cards, so everything on the day looked like Meraki.</p>
+<div class="cx-facts"><div><b>4 Nov</b>mixer day</div><div><b>13</b>students in Meraki</div><div><b>5</b>teams</div><div><b>4</b>activities</div></div></div>
+</div>
+</div></section>
+
+<section class="cx-sec iv"><div class="cxi">
+<div class="cx-hd"><div class="rv"><span class="cx-bar">04</span><h2>what I made</h2></div><p class="rv" style="--i:1">The pieces that carried the brand into the room.</p></div>
+<div class="cx-svc" style="--n:4">
+<div class="cx-card rv"><div class="ph"><img src="img/made-presentation.jpg" alt="First Year Mixer title slide on a classroom screen"></div><small>01 · SLIDES</small><h3>event presentation</h3><p>The Mixer deck in the Meraki brand, on the big screen all afternoon.</p></div>
+<div class="cx-card rv" style="--i:1"><div class="ph"><img src="img/made-bingo.jpg" alt="A marked First Year Bingo card in a student's hand"></div><small>02 · PRINT</small><h3>bingo cards</h3><p>Custom bingo cards, printed and played on the day.</p></div>
+<div class="cx-card rv" style="--i:2"><div class="ph"><img src="img/made-openday.jpg" alt="Students at a table with a laptop showing our best work"></div><small>03 · OPEN DAY</small><h3>mini open day</h3><p>Showing first years the work we've done.</p></div>
+<div class="cx-card rv" style="--i:3"><div class="ph"><img src="img/made-food.jpg" alt="A table of homemade cakes and croissants"></div><small>04 · ORGANISING</small><h3>the food</h3><p>Food organising for the mixer, cake baked by our team.</p></div>
+</div>
+</div></section>
+
+<section class="cx-sec g"><div class="cxi">
+<div class="cx-hd"><div class="rv"><span class="cx-bar">05</span><h2>13 students. 5 teams.</h2></div><p class="rv" style="--i:1">The lines the brand is built on, and the team behind it.</p></div>
+<div class="cx-rq rv">
+<div class="cx-q on"><p>"We put our heart back into marketing."</p><span>WHY THE NAME FITS</span></div>
+<div class="cx-q"><p>"No two of us think, work or create the same way."</p><span>THE FINGERPRINT LOGO</span></div>
+<div class="cx-q"><p>"Real work. Not practice work."</p><span>FOLLOW MERAKI</span></div>
+</div>
+<div class="cx-dots"><button aria-label="Line 1" aria-current="true"></button><button aria-label="Line 2"></button><button aria-label="Line 3"></button></div>
+<div class="cx-dd">
+<div class="rv"><h3>THE TEAMS</h3><ul><li><i>1</i>Brand · visual identity <b style="margin-left:auto;color:var(--ac);font-weight:600">me</b></li><li><i>2</i>Client Communication</li><li><i>3</i>Strategy and Research</li><li><i>4</i>Creative · social media content</li><li><i>5</i>Support · research and extra hands</li></ul></div>
+<div class="rv" style="--i:1"><h3>HOW WE WORK</h3><ul><li><i>✓</i>We craft and create</li><li><i>✓</i>We build, we don't template</li><li><i>✓</i>If it doesn't sound like us, it doesn't go out</li><li><i>✕</i>Copy and paste</li></ul></div>
+</div>
+</div></section>
+
 <div class="dl-sec"><a class="dl rv" href="files/meraki-project-files.zip" data-name="Meraki project files.zip" target="_blank" rel="noopener">
 <span class="fold"><svg viewBox="0 0 220 170" aria-hidden="true"><path d="M8 22a14 14 0 0 1 14-14h58l16 16h102a14 14 0 0 1 14 14v8H8z" fill="#3a3a3a"/><rect x="8" y="34" width="204" height="128" rx="16" fill="#5c5c5c"/></svg>download</span>
 <strong>more<br>in<br>detail<span class="note">agency deck, mixer slides, carousel · 15 MB zip</span></strong></a></div>
+
+<a class="cx-next" href="#maria-dwyer"><div class="cxi"><small>next project</small><div class="big">maria dwyer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></a>
+<footer class="cx-foot"><div class="cxi"><span>by zhasmin khok&nbsp; | &nbsp;pro-kachka your marketing</span><span>2026 all rights reserved</span></div></footer>
 </div></section>
+
 
 <!-- MARIA DWYER -->
 <style>
@@ -286,48 +526,120 @@ a{color:inherit}img{display:block;max-width:100%}
 .details div:hover img{transform:scale(1.05)}
 @media(max-width:760px){.feed{grid-template-columns:1fr}.stories{grid-template-columns:1fr 1fr}}
 </style>
-<section class="view" id="v-maria-dwyer"><div class="canva"><section class="cs fit bb" id="s-PB3QkBlMznkDYkXq"><div class="st" style="--sh:1060;--bh:887.94;background:#ffffff"><div class="in-st"><h2 class="e rv t" style="--x:415.26;--y:0.00;--w:535.47;--h:86.98;--i:1;--fs:72.54;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">MARIA DWYER</h2><p class="e rv t" style="--x:0;--y:86.98;--w:1366;--h:35.13;--i:0;--fs:23.47;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">color &amp; style consultancy</p><p class="e rv t" style="--x:54.67;--y:331.63;--w:277.98;--h:61.18;--i:0;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:-0.067em;text-align:left;color:#000000">social media<br>website</p><h2 class="e rv t" style="--x:54.67;--y:265.67;--w:331.78;--h:65.96;--i:0;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">main work:</h2><h2 class="e rv t" style="--x:517.11;--y:258.09;--w:331.78;--h:65.96;--i:1;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">secondary:</h2><p class="e rv t" style="--x:517.11;--y:324.05;--w:277.98;--h:104.96;--i:2;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:0.88;letter-spacing:-0.067em;text-align:left;color:#000000">instagram redo<br>content creation<br>editing<br>website ui/ux</p><h2 class="e rv t" style="--x:992.66;--y:258.09;--w:331.78;--h:65.96;--i:3;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">bits:</h2><p class="e rv t" style="--x:992.66;--y:324.05;--w:277.98;--h:152.96;--i:4;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:0.88;letter-spacing:-0.067em;text-align:left;color:#000000">recommendations<br>tools to upgrade<br>strategy<br>photo direction<br>content plan<br>highlight + story design</p><h2 class="e rv t" style="--x:54.67;--y:546.76;--w:331.78;--h:65.96;--i:0;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the client.</h2><h2 class="e rv t" style="--x:517.11;--y:539.18;--w:331.78;--h:65.96;--i:3;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">what I did.</h2><h2 class="e rv t" style="--x:992.66;--y:539.18;--w:331.78;--h:65.96;--i:5;--fs:46.38;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the result.</h2><p class="e rv t" style="--x:54.67;--y:630.04;--w:360.6;--h:149.48;--i:1;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.067em;text-align:left;color:#000000">Dublin colour and style consultant, ex-Brown Thomas and Max Mara. Colour, style, wardrobe and shopping sessions.</p><p class="e rv t" style="--x:517.11;--y:622.46;--w:375.28;--h:265.48;--i:2;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.067em;text-align:left;color:#000000">Rebuilt her Instagram around &quot;style that feels distinctly yours&quot;: brand kit, monogram, post styles, feed plan, highlight covers and story sets.<br>I also made UI/UX improvements to Maria&#x27;s existing website, working within the platform she wanted to keep.</p><p class="e rv t" style="--x:992.66;--y:622.46;--w:331.78;--h:178.48;--i:4;--fs:22.4;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.067em;text-align:left;color:#000000">Within days of the refresh, Maria&#x27;s followers were messaging to say how much they loved the new look. Her posts started getting more views and more engagement.</p></div></div></section><section class="cs" id="s-PB3QkBlMznkDYkXq-b"><div class="st" style="--sh:2687;background:#ffffff"><div class="in-st"><div class="e rv" style="--x:0;--y:1064;--w:1366;--h:733;background:#F7F2E8"></div><div class="e rv ph mph" style="--x:152;--y:1140;--w:318;--h:650;--i:1"><div><img src="img/maria-profile.jpg" alt="Maria's new Instagram profile with highlight icons and the first rows of the planned feed"></div></div><div class="e hlc" id="covers-c" style="--x:358;--y:2089;--w:650;--h:62"><img src="img/hl-about.jpg" alt="about highlight cover" style="--i:0"><img src="img/hl-services.jpg" alt="services highlight cover" style="--i:1"><img src="img/hl-prices.jpg" alt="prices highlight cover" style="--i:2"><img src="img/hl-colour.jpg" alt="colour highlight cover" style="--i:3"><img src="img/hl-reviews.jpg" alt="reviews highlight cover" style="--i:4"><img src="img/hl-vouchers.jpg" alt="vouchers highlight cover" style="--i:5"><img src="img/hl-events.jpg" alt="events highlight cover" style="--i:6"><img src="img/hl-book.jpg" alt="book highlight cover" style="--i:7"></div><div class="e rv ph mph st4" style="--x:73;--y:2181;--w:272;--h:468;--i:0"><div><img src="img/story-meet.jpg" alt="Story: Meet Maria"></div></div><div class="e rv ph mph st4" style="--x:389;--y:2181;--w:272;--h:468;--i:1"><div><img src="img/story-colour.jpg" alt="Story: Colour Consultation, 90 minutes, 200 euro"></div></div><div class="e rv ph mph st4" style="--x:705;--y:2181;--w:272;--h:468;--i:2"><div><img src="img/story-review.jpg" alt="Story: Client review from Amanda"></div></div><div class="e rv ph mph st4" style="--x:1021;--y:2181;--w:272;--h:468;--i:3"><div><img src="img/story-how.jpg" alt="Story: How colour analysis works"></div></div><h2 class="e rv t" style="--x:118.57;--y:41.24;--w:331.78;--h:65.96;--i:2;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the brand.</h2><h2 class="e rv t" style="--x:116.74;--y:979.52;--w:331.78;--h:65.96;--i:2;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the feed.</h2><h2 class="e rv t" style="--x:658.82;--y:1333.92;--w:478.78;--h:60.76;--i:0;--fs:51.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">three post styles</h2><p class="e rv t" style="--x:658.82;--y:1409.46;--w:489.11;--h:149.48;--i:1;--fs:28;font-family:var(--bd);font-weight:300;line-height:1.04;letter-spacing:-0.067em;text-align:left;color:#000000">Quotes, style tips and client reviews, mixed with reels of real sessions.<br> Maria&#x27;s face in most posts, colour coming from the clothes, and no reposted store videos or stock photos.</p><h2 class="e rv t" style="--x:114.54;--y:1901.24;--w:476.82;--h:65.96;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">the highlights.</h2><div class="e rv mb" style="--x:0;--y:130;--w:1366;--h:759;--i:3"><div class="mb-a"><div class="mb-l" style="color:#C7A76B">MOODBOARD</div><div class="mb-n">Maria<br>Dwyer</div><div class="mb-r"></div><div class="mb-s">COLOUR AND STYLE<br>CONSULTANT</div></div><div class="mb-b"><div class="mb-l" style="color:#7A5F2A">COLOUR PALETTE</div><div class="mb-sw"><div><i style="background:#173F36"></i><b>Forest green</b><small>#173F36 · main</small></div><div><i style="background:#F7F2E8"></i><b>Ivory</b><small>#F7F2E8 · background</small></div><div><i style="background:#C7A76B"></i><b>Soft gold</b><small>#C7A76B · lines, icons</small></div><div><i style="background:#DCD4C3"></i><b>Sand</b><small>#DCD4C3</small></div><div><i style="background:#2D3028"></i><b>Charcoal</b><small>#2D3028 · text</small></div><div><i style="background:#832A1A"></i><b>Rust</b><small>#832A1A · small accent</small></div></div></div><div class="mb-c"><div class="mb-l" style="color:#7A5F2A">PHOTO DIRECTION</div><div class="mb-ph"><div style="background:#5E3566;color:#F7F2E8"><span>PHOTO</span>Maria in bold colour against a plain backdrop, like her profile photo</div><div style="background:#DCD4C3;color:#2D3028"><span>PHOTO</span>Colour drapes and fabric swatches, close up</div><div style="background:#E9E1D0;color:#2D3028"><span>PHOTO</span>Real clients in natural light, smiling, mid-session</div><div style="background:#2D3028;color:#F7F2E8"><span>PHOTO</span>Shop floor, fitting room and wardrobe rail moments</div></div><div class="mb-do"><div><div class="mb-l" style="color:#173F36">DO</div><p>Show Maria's face in most posts</p><p>Let the colour come from the clothes</p><p>Use the two brand fonts on every text post</p><p>Keep backgrounds clean and bright</p></div><div><div class="mb-l" style="color:#832A1A">AVOID</div><p>Reposted store videos with watermarks</p><p>Holiday and scenery snaps</p><p>Stock photos of strangers</p><p>Black bars around videos</p></div></div></div><div class="mb-d"><div class="mb-q">Style that feels distinctly yours.</div><div class="mb-l" style="color:#C7A76B">THE FEELING</div><div class="mb-f">Confident. Warm. Considered. Timeless. Personal.</div></div><div class="mb-e"><div class="mb-l" style="color:#7A5F2A">TYPOGRAPHY</div><div class="mb-t"><span class="aa1">Aa</span><div><div class="mb-tq">Buy less. Buy better. Wear more.</div><small>Cormorant Garamond · headlines and quotes</small></div></div><div class="mb-t"><span class="aa2">Aa</span><div><div class="mb-tl">SHAPE · COLOUR · CONFIDENCE</div><div class="mb-tb">Honest guidance, delivered with warmth and respect.</div><small>Manrope · labels in spaced capitals, body text</small></div></div></div></div><h2 class="e rv t" style="--x:30.15;--y:41.24;--w:78.43;--h:65.96;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">01</h2><h2 class="e rv t" style="--x:28.31;--y:979.52;--w:78.43;--h:65.96;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">02</h2><h2 class="e rv t" style="--x:28.31;--y:1901.24;--w:78.43;--h:65.96;--i:0;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">03</h2></div></div></section><section class="cs fit bb" id="s-PBxzJVdPT8R7YzHd"><div class="st" style="--sh:949;--bh:848.41;background:#ffffff"><div class="in-st"><div class="e rv ph" style="--x:0;--y:80.41;--w:455.11;--h:767.7;--i:0"><img src="img/detail-1.jpg" alt="Meet Maria story" style="left:0%;top:-4.3%;width:100%;height:105.39%" loading="lazy"></div><div class="e rv ph" style="--x:455.11;--y:80.41;--w:455.56;--h:768;--i:1"><img src="img/detail-2.jpg" alt="Colour Consultation story" style="left:0%;top:0%;width:100%;height:105.45%" loading="lazy"></div><div class="e rv ph" style="--x:910.89;--y:80.41;--w:455.11;--h:768;--i:2"><img src="img/detail-3.jpg" alt="Colour quote story" style="left:0%;top:0%;width:100%;height:105.35%" loading="lazy"></div><h2 class="e rv t" style="--x:126.62;--y:0.00;--w:194.52;--h:65.96;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">details.</h2><h2 class="e rv t" style="--x:40.39;--y:0.00;--w:78.43;--h:65.96;--i:0;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:1.4;letter-spacing:0em;text-align:left;color:#000000;white-space:nowrap">04</h2></div></div></section><section class="cs fit bot" id="s-PBWWzMzzmsnMWBBp"><div class="st" style="--sh:768;--bh:274.93;background:#ffffff"><div class="in-st"><div class="e rv g-gf ph" style="--x:416.45;--y:5.10;--w:290.49;--h:241.1;--i:0"><img src="img/folder.png" alt="" style="left:0%;top:0%;width:100%;height:100%" loading="lazy"></div><h2 class="e rv g-gf t" style="--x:745.54;--y:46.82;--w:204.01;--h:161.67;--i:1;--fs:55.21;font-family:var(--hv);font-weight:900;line-height:0.88;letter-spacing:0em;text-align:left;color:#000000">more <br>in <br>detail</h2><p class="e rv t" style="--x:514.84;--y:250.20;--w:93.71;--h:24.73;--i:0;--fs:21.33;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#000000;white-space:nowrap">download</p><a class="ov dlf ov-gf" href="files/maria-dwyer-project-files.zip" target="_blank" rel="noopener" data-name="Maria Dwyer project files.zip" aria-label="Download Maria Dwyer project files" style="--x:410;--y:0.00;--w:560;--h:260"></a></div><div class="ft-st"><div class="e bar sh" style="--x:0;--y:0.39;--w:1366;--h:75.61;--i:0;background:#000000;border-radius:calc(0*var(--u))"></div><p class="e t" style="--x:1112.06;--y:28.96;--w:227.75;--h:24.73;--i:2;--fs:15;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:center;color:#ffffff;white-space:nowrap">2026 all rights reserved</p><p class="e t" style="--x:31.32;--y:29.83;--w:541.38;--h:24.73;--i:1;--fs:15;font-family:var(--bd);font-weight:300;line-height:1.4;letter-spacing:0em;text-align:left;color:#ffffff;white-space:nowrap">by zhasmin khok  |  pro-kachka your marketing</p></div></div></section></div><div class="flow">
-<div class="phead"><div class="wrap">
-<h1 class="rv">MARIA DWYER</h1><p class="sub rv">colour &amp; style consultancy</p>
-<div class="cols">
-<div class="rv"><h2>main work:</h2><ul><li>social media</li><li>website</li></ul></div>
-<div class="rv" style="--i:1"><h2>secondary:</h2><ul><li>instagram redo</li><li>content creation</li><li>editing</li><li>website ui/ux</li></ul></div>
-<div class="rv" style="--i:2"><h2>bits:</h2><ul><li>recommendations</li><li>tools to upgrade</li><li>strategy</li><li>photo direction</li><li>content plan</li><li>highlight + story design</li></ul></div>
-</div></div></div>
-<div class="story3"><div class="wrap"><div class="cols">
-<div class="rv"><h2>the client.</h2><p>Dublin colour and style consultant, ex-Brown Thomas and Max Mara. Colour, style, wardrobe and shopping sessions.</p></div>
-<div class="rv" style="--i:1"><h2>what I did.</h2><p>Rebuilt her Instagram around "style that feels distinctly yours": brand kit, monogram, post styles, feed plan, highlight covers and story sets. I also made UI/UX improvements to Maria's existing website, working within the platform she wanted to keep.</p></div>
-<div class="rv" style="--i:2"><h2>the result.</h2><p>Within days of the refresh, Maria's followers were messaging to say how much they loved the new look. Her posts started getting more views and more engagement.</p></div>
-</div></div></div>
-<div class="ch"><div class="wrap">
-<h2 class="chap rv"><b>01</b> the brand.</h2>
-<img class="mood rv" src="img/maria-moodboard.jpg" alt="Maria Dwyer moodboard: forest green, ivory and gold palette, Cormorant Garamond and Manrope type, post styles and photo direction">
-</div></div>
-<div class="ch iv"><div class="wrap">
-<h2 class="chap rv"><b>02</b> the feed.</h2>
-<div class="feed">
-<div class="phone rv"><div class="scr"><img src="img/maria-profile.jpg" alt="Maria's new Instagram profile with highlight icons and the first rows of the planned feed"></div></div>
-<div class="rv" style="--i:1"><h3>three post styles.</h3><p>Quotes, style tips and client reviews, mixed with reels of real sessions. Maria's face in most posts, colour coming from the clothes, and no reposted store videos or stock photos.</p></div>
-</div></div></div>
-<div class="ch"><div class="wrap">
-<h2 class="chap rv"><b>03</b> the highlights.</h2>
-<div class="covers" id="covers"></div>
-<div class="stories">
-<div class="phone rv"><div class="scr"><img src="img/story-meet.jpg" alt="Story: Meet Maria"></div></div>
-<div class="phone rv" style="--i:1"><div class="scr"><img src="img/story-colour.jpg" alt="Story: Colour Consultation, 90 minutes, 200 euro"></div></div>
-<div class="phone rv" style="--i:2"><div class="scr"><img src="img/story-review.jpg" alt="Story: client review from Amanda"></div></div>
-<div class="phone rv" style="--i:3"><div class="scr"><img src="img/story-how.jpg" alt="Story: how colour analysis works"></div></div>
-</div></div></div>
-<div class="ch" style="padding-bottom:0"><div class="wrap"><h2 class="chap rv"><b>04</b> details.</h2></div>
-<div class="details">
-<div class="rv"><img src="img/detail-1.jpg" alt="Meet Maria story with her portrait"></div>
-<div class="rv" style="--i:1"><img src="img/detail-2.jpg" alt="Colour Consultation booking story"></div>
-<div class="rv" style="--i:2"><img src="img/detail-3.jpg" alt="Quote story with colour swatches"></div>
-</div></div>
+<section class="view" id="v-maria-dwyer"><div class="cx md">
+
+<section class="cx-hero"><div class="cxi">
+<div>
+<div class="cx-crumb rv"><a href="#projects">projects</a> / 02</div>
+<p class="cx-name rv" style="--i:1">Maria<br>Dwyer</p>
+<p class="cx-tag rv" style="--i:2">COLOUR AND STYLE CONSULTANT</p>
+<h1 class="rv" style="--i:3">Style that feels distinctly yours.</h1>
+<p class="cx-sub rv" style="--i:4">An Instagram brand kit for a Dublin colour and style consultant: profile, feed plan, highlight covers, stories and service posts.</p>
+<div class="cx-meta rv" style="--i:5"><span>Instagram brand kit</span><span>content plan</span><span>story design</span><span>website UI/UX</span></div>
+</div>
+<figure class="fl rv" style="--i:2"><img src="img/md/feed.jpg" alt="Maria Dwyer's new Instagram profile, with highlight covers and the planned feed"></figure>
+</div></section>
+
+<section class="cx-ov"><div class="cxi">
+<div>
+<h2 class="rv">the brief.</h2>
+<p class="rv">Maria helps women and men over 40 dress with confidence, in Dublin and online. She brings years at Brown Thomas, including managing Max Mara, plus colour training in Hamburg and style training in Cork.</p>
+<p class="rv">Her Instagram didn't show any of that: reposted store videos, holiday snaps and no clear way to book. The job was a full brand kit so every post, story and highlight sells her services and sounds like her.</p>
+<h2 class="two rv">the result.</h2>
+<p class="rv">Within days of the refresh, Maria's followers were messaging to say how much they loved the new look. Her posts started getting more views and more engagement. I also made UI/UX improvements to her existing website, working within the platform she wanted to keep.</p>
+<div class="cx-feel rv"><span>Confident.</span><span>Warm.</span><span>Considered.</span><span>Timeless.</span><span>Personal.</span></div>
+</div>
+<aside class="cx-role rv" style="--i:2">
+<h3>main work</h3><div class="cx-tags k"><span>social media</span><span>website</span></div>
+<h3>secondary</h3><div class="cx-tags"><span>instagram redo</span><span>content creation</span><span>editing</span><span>website UI/UX</span></div>
+<h3>bits</h3><div class="cx-tags"><span>recommendations</span><span>tools to upgrade</span><span>strategy</span><span>photo direction</span><span>content plan</span><span>highlight + story design</span></div>
+</aside>
+</div></section>
+
+<section class="cx-sec iv"><div class="cxi">
+<div class="cx-hd"><div class="rv"><span class="cx-bar">01</span><h2>the brand kit</h2></div><p class="rv" style="--i:1">Forest green and ivory carry everything, soft gold draws the lines and icons, and a touch of rust adds warmth. Cormorant Garamond for headlines and quotes, Manrope for everything else.</p></div>
+<div class="cx-pal rv">
+<div><i style="background:#173F36"></i><span><b>Forest green</b>#173F36 · main</span></div>
+<div><i style="background:#F7F2E8"></i><span><b>Ivory</b>#F7F2E8 · background</span></div>
+<div><i style="background:#C7A76B"></i><span><b>Soft gold</b>#C7A76B · lines</span></div>
+<div><i style="background:#DCD4C3"></i><span><b>Sand</b>#DCD4C3</span></div>
+<div><i style="background:#2D3028"></i><span><b>Charcoal</b>#2D3028 · text</span></div>
+<div><i style="background:#832A1A"></i><span><b>Rust</b>#832A1A · accent</span></div>
+</div>
+<div class="cx-type"><div class="rv"><div class="cg">Buy less. Buy better. Wear more.</div><small>Cormorant Garamond · headlines and quotes</small></div><div class="rv" style="--i:1"><div class="mr">SHAPE · COLOUR · CONFIDENCE</div><div class="mr2">Honest guidance, delivered with warmth and respect.</div><small>Manrope · labels in spaced capitals, body text</small></div></div>
+<div class="cx-kit rv"><img src="img/md/kit.jpg" alt="The full moodboard page: palette, typography, post styles and photo direction"></div>
+</div></section>
+
+<section class="cx-sec g"><div class="cxi">
+<div class="cx-hd"><div class="rv"><span class="cx-bar">02</span><h2>profile and feed plan</h2></div><p class="rv" style="--i:1">A clear bio with services and price points, eight highlight covers, and the first 12 posts planned so the grid mixes Maria's face, real sessions and helpful text posts.</p></div>
+<div class="cx-fp">
+<div class="cx-phone rv"><img src="img/md/feed.jpg" alt="The full planned profile and 12-post feed, scrolling"></div>
+<ul class="cx-pl">
+<li class="rv"><small>REEL</small>Meet Maria: who I am and how I help</li>
+<li class="rv" style="--i:1"><small>QUOTE</small>Buy less. Buy better. Wear more.</li>
+<li class="rv" style="--i:2"><small>REEL</small>Colour draping reveal, before and after</li>
+<li class="rv" style="--i:3"><small>CAROUSEL</small>3 signs you're wearing the wrong colours</li>
+<li class="rv" style="--i:4"><small>PHOTO</small>Outfit of the day, mirror shot</li>
+<li class="rv" style="--i:5"><small>CLIENT REVIEW</small>"Such a confidence boost."</li>
+<li class="rv" style="--i:6"><small>REEL</small>Wardrobe edit: the rail before and after</li>
+<li class="rv" style="--i:7"><small>SERVICE</small>Colour Consultation, 90 minutes, €200</li>
+<li class="rv" style="--i:8"><small>REEL</small>Shop with me: behind the scenes</li>
+<li class="rv" style="--i:9"><small>GIFT VOUCHERS</small>The gift of confidence and style</li>
+<li class="rv" style="--i:10"><small>REEL</small>For the men: smart casual after 40</li>
+<li class="rv" style="--i:11"><small>STYLE TIP</small>One jacket, three ways</li>
+</ul>
+</div>
+<div class="cx-wide rv"><img src="img/md/highlights.jpg" alt="Highlight covers and story cards: about, colour consultation, review and how it works"></div>
+</div></section>
+
+<section class="cx-sec sd" style="padding-bottom:80px"><div class="cxi cx-top"><div class="rv"><span class="cx-bar">03</span><h2>stories</h2><p>Two highlight series, "About" and "Colour", that take a new follower from who Maria is to booking a session.</p></div><div class="cx-ctl rv"><button data-dir="-1" aria-label="Previous stories">←</button><button data-dir="1" aria-label="Next stories">→</button></div></div>
+<div class="cx-rail" tabindex="0" aria-label="Story designs">
+<figure><img src="img/md/s1.jpg" alt="Story design: About, Meet Maria"><figcaption>About · Meet Maria</figcaption></figure>
+<figure><img src="img/md/s2.jpg" alt="Story design: About, Experience"><figcaption>About · Experience</figcaption></figure>
+<figure><img src="img/md/s3.jpg" alt="Story design: About, My approach"><figcaption>About · My approach</figcaption></figure>
+<figure><img src="img/md/s4.jpg" alt="Story design: About, Philosophy"><figcaption>About · Philosophy</figcaption></figure>
+<figure><img src="img/md/s5.jpg" alt="Story design: About, What to expect"><figcaption>About · What to expect</figcaption></figure>
+<figure><img src="img/md/s6.jpg" alt="Story design: Colour, What is it?"><figcaption>Colour · What is it?</figcaption></figure>
+<figure><img src="img/md/s7.jpg" alt="Story design: Colour, How it works"><figcaption>Colour · How it works</figcaption></figure>
+<figure><img src="img/md/s8.jpg" alt="Story design: Colour, Quote"><figcaption>Colour · Quote</figcaption></figure>
+<figure><img src="img/md/s9.jpg" alt="Story design: Colour, What you discover"><figcaption>Colour · What you discover</figcaption></figure>
+<figure><img src="img/md/s10.jpg" alt="Story design: Colour, Book"><figcaption>Colour · Book</figcaption></figure>
+</div>
+</section>
+
+<section class="cx-sec"><div class="cxi">
+<div class="cx-hd"><div class="rv"><span class="cx-bar">04</span><h2>services, made clear</h2></div><p class="rv" style="--i:1">Her five services became a swipeable "Services" and "Prices" highlight, each with what you get, how long it takes and what it costs.</p></div>
+<div class="cx-svc">
+<div class="cx-card rv"><small>01 · COLOUR</small><h3>Colour Consultation</h3><p>Find the colours that suit you best, and new ones you may never have considered.</p><div class="pr"><span>90 minutes</span><b>€200</b></div></div>
+<div class="cx-card rv" style="--i:1"><small>02 · SHAPE AND STYLE</small><h3>Style Analysis</h3><p>The silhouettes, fabrics and proportions that work for your body, lifestyle and personality.</p><div class="pr"><span>2 hours</span><b>€250</b></div></div>
+<div class="cx-card rv" style="--i:2"><small>03 · EDIT AND SIMPLIFY</small><h3>Wardrobe Analysis</h3><p>Turn an overwhelming wardrobe into a useful, inspiring capsule.</p><div class="pr"><span>3 hours</span><b>€300</b></div></div>
+<div class="cx-card rv" style="--i:3"><small>04 · SHOP WITH MARIA</small><h3>Personal Shopping</h3><p>A refresh or a special-event outfit, planned around your style and budget.</p><div class="pr"><span>per hour</span><b>€150</b></div></div>
+<div class="cx-card rv" style="--i:4"><small>05 · WHEREVER YOU ARE</small><h3>Online Consultation</h3><p>Expert styling from home, anywhere in Ireland.</p><div class="pr"><span>by message</span><b>ask</b></div></div>
+</div>
+</div></section>
+
+<section class="cx-sec g"><div class="cxi">
+<div class="cx-hd"><div class="rv"><span class="cx-bar">05</span><h2>reviews and photo direction</h2></div><p class="rv" style="--i:1">Real client words become the proof posts, and simple photo rules keep the feed consistent.</p></div>
+<div class="cx-rq rv">
+<div class="cx-q on"><p>"I genuinely can't believe how much this colour analysis with Maria has changed the way I see myself."</p><span>AMANDA · COLOUR CONSULTATION</span></div>
+<div class="cx-q"><p>"I now feel polished, comfortable, and confident every day, and I'm shopping more wisely than ever before!"</p><span>AMELIE · COLOUR AND STYLE</span></div>
+<div class="cx-q"><p>"Maria was knowledgeable, professional and friendly. I am now more confident going clothes shopping."</p><span>LIZ · COLOUR CONSULTATION</span></div>
+</div>
+<div class="cx-dots"><button aria-label="Review 1" aria-current="true"></button><button aria-label="Review 2"></button><button aria-label="Review 3"></button></div>
+<div class="cx-dd">
+<div class="rv"><h3>DO</h3><ul><li><i>✓</i>Show Maria's face in most posts</li><li><i>✓</i>Let the colour come from the clothes</li><li><i>✓</i>Use the two brand fonts on every text post</li><li><i>✓</i>Keep backgrounds clean and bright</li></ul></div>
+<div class="rv" style="--i:1"><h3>AVOID</h3><ul><li><i>✕</i>Reposted store videos with watermarks</li><li><i>✕</i>Holiday and scenery snaps</li><li><i>✕</i>Stock photos of strangers</li><li><i>✕</i>Black bars around videos</li></ul></div>
+</div>
+</div></section>
+
 <div class="dl-sec"><a class="dl rv" href="files/maria-dwyer-project-files.zip" data-name="Maria Dwyer project files.zip" target="_blank" rel="noopener">
 <span class="fold"><svg viewBox="0 0 220 170" aria-hidden="true"><path d="M8 22a14 14 0 0 1 14-14h58l16 16h102a14 14 0 0 1 14 14v8H8z" fill="#3a3a3a"/><rect x="8" y="34" width="204" height="128" rx="16" fill="#5c5c5c"/></svg>download</span>
 <strong>more<br>in<br>detail<span class="note">full Instagram brand kit · 5 MB zip</span></strong></a></div>
+
+<a class="cx-next" href="#meraki"><div class="cxi"><small>next project</small><div class="big">meraki <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></a>
+<footer class="cx-foot"><div class="cxi"><span>by zhasmin khok&nbsp; | &nbsp;pro-kachka your marketing</span><span>2026 all rights reserved</span></div></footer>
 </div></section>
+
 
 <!-- ABOUT -->
 <style>
@@ -437,7 +749,7 @@ a{color:inherit}img{display:block;max-width:100%}
 <script>
 {
 const covers=["about","services","prices","colour","reviews","vouchers","events","book"];
-document.getElementById('covers').innerHTML=covers.map((c,i)=>`<img src="img/hl-${c}.jpg" alt="${c} highlight cover" style="--i:${i}">`).join('');
+const _cv=document.getElementById('covers');if(_cv)_cv.innerHTML=covers.map((c,i)=>`<img src="img/hl-${c}.jpg" alt="${c} highlight cover" style="--i:${i}">`).join('');
 
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:0.01});
 const watch=()=>document.querySelectorAll('.view.on .rv:not(.in), .view.on #covers:not(.in), .view.on #covers-c:not(.in), .view.on #why:not(.in)').forEach(el=>io.observe(el));
@@ -462,6 +774,17 @@ document.addEventListener('click',async e=>{
   try{const r=await fetch(a.getAttribute('href'));const b=await r.blob();await dlns.save({filename:a.dataset.name,data:b})}
   catch(err){if(!err||!['declined','rate_limited'].includes(err.code))window.open(a.href,'_blank')}
 });
+}
+</script>
+<script>
+{
+document.querySelectorAll('.cx-top').forEach(t=>{const r=t.nextElementSibling;t.querySelectorAll('.cx-ctl button').forEach(b=>b.addEventListener('click',()=>r.scrollBy({left:r.clientWidth*.8*+b.dataset.dir,behavior:'smooth'})))});
+document.querySelectorAll('.cx-rail').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='ArrowRight')r.scrollBy({left:r.clientWidth*.8,behavior:'smooth'});if(e.key==='ArrowLeft')r.scrollBy({left:-r.clientWidth*.8,behavior:'smooth'})}));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.cx-rq').forEach(rq=>{const q=[...rq.querySelectorAll('.cx-q')],d=[...rq.nextElementSibling.querySelectorAll('button')];let k=0,tm;
+const show=i=>{k=i;q.forEach((x,j)=>x.classList.toggle('on',j===i));d.forEach((x,j)=>x.setAttribute('aria-current',j===i))};
+d.forEach((b,i)=>b.addEventListener('click',()=>{show(i);clearInterval(tm)}));
+if(!RM)tm=setInterval(()=>{if(rq.offsetParent)show((k+1)%q.length)},5000)});
 }
 </script>
 </body>
